@@ -1,0 +1,170 @@
+{
+  "experiment_name": "zs_9cls_baseline__raw_rgb",
+  "preprocess_name": "raw_rgb",
+  "model_info": {
+    "model_name": "ds9cls_baseline_rgb",
+    "source_architecture": "RFDETRLarge (DsPCBSD+ 9-class Zero-Shot -> 5-class filtered)",
+    "weights_file": "checkpoint_best_ema.pth",
+    "has_morph_adapter": false,
+    "morph_config": null,
+    "class_names": [
+      "SH",
+      "SP",
+      "SC",
+      "OP",
+      "MB"
+    ],
+    "num_classes": 5,
+    "eval_resolution": 704
+  },
+  "tile_config": {
+    "enabled": true,
+    "tile_size": 640,
+    "overlap": 0.25,
+    "min_box_area": 16.0,
+    "min_visibility": 0.35,
+    "bg_tile_ratio": 0.15,
+    "merge_strategy": "ios_nms",
+    "merge_iou_thresh": 0.5,
+    "merge_ios_thresh": 0.7
+  },
+  "num_full_images": 100,
+  "total_tiles_inferred": 2450,
+  "elapsed_sec": 126.83,
+  "coco_metrics": {
+    "AP_50_95": 0.00436,
+    "AP_50": 0.0198,
+    "AP_75": 0.0,
+    "AP_small": -1.0,
+    "AP_medium": 0.00508,
+    "AP_large": 0.0,
+    "AR_max1": 0.004,
+    "AR_max10": 0.0112,
+    "AR_max100": 0.0174,
+    "AR_small": -1.0,
+    "AR_medium": 0.01742,
+    "AR_large": 0.0,
+    "per_class_AP_50_95": {
+      "SH": 0.0,
+      "SP": 0.0,
+      "SC": 0.0,
+      "OP": 0.0206,
+      "MB": 0.0012
+    },
+    "per_class_AP_50": {
+      "SH": 0.0,
+      "SP": 0.0,
+      "SC": 0.0,
+      "OP": 0.0868,
+      "MB": 0.0121
+    }
+  },
+  "active_conf_summary": {
+    "experiment_name": "zs_9cls_baseline__raw_rgb",
+    "model_name": "ds9cls_baseline_rgb",
+    "preprocess_name": "raw_rgb",
+    "best_conf": 0.14,
+    "conf_source": "max_macro_f1_sweep",
+    "sweep_best_conf_on_this_split": 0.14,
+    "matching": "two_stage_eval500",
+    "eval_scope": "full_image_after_tiling_merge",
+    "eval_resolution": 704,
+    "iou_thresh": 0.5,
+    "sweep_range": [
+      0.05,
+      0.95,
+      0.01
+    ],
+    "tile_config": {
+      "enabled": true,
+      "tile_size": 640,
+      "overlap": 0.25,
+      "min_box_area": 16.0,
+      "min_visibility": 0.35,
+      "bg_tile_ratio": 0.15,
+      "merge_strategy": "ios_nms",
+      "merge_iou_thresh": 0.5,
+      "merge_ios_thresh": 0.7
+    },
+    "macro_f1": 0.031512,
+    "macro_precision": 0.079629,
+    "macro_recall": 0.028,
+    "micro_f1": 0.001417,
+    "micro_precision": 0.000727,
+    "micro_recall": 0.027944,
+    "total_tp": 14,
+    "total_pred": 19254,
+    "total_gt": 501
+  },
+  "per_class_metrics": [
+    {
+      "Class": "SH",
+      "GT總數": 100,
+      "Pred總數": 175,
+      "TP(正確)": 0,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 100,
+      "背景多檢(FP_BG)": 175,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0
+    },
+    {
+      "Class": "SP",
+      "GT總數": 101,
+      "Pred總數": 1225,
+      "TP(正確)": 0,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 101,
+      "背景多檢(FP_BG)": 1225,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0
+    },
+    {
+      "Class": "SC",
+      "GT總數": 100,
+      "Pred總數": 17385,
+      "TP(正確)": 2,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 98,
+      "背景多檢(FP_BG)": 17380,
+      "Precision": 0.0001,
+      "Recall": 0.02,
+      "F1": 0.0002
+    },
+    {
+      "Class": "OP",
+      "GT總數": 100,
+      "Pred總數": 23,
+      "TP(正確)": 9,
+      "類別誤判(Miscls)": 1,
+      "漏檢(FN_BG)": 90,
+      "背景多檢(FP_BG)": 14,
+      "Precision": 0.3913,
+      "Recall": 0.09,
+      "F1": 0.1463
+    },
+    {
+      "Class": "MB",
+      "GT總數": 100,
+      "Pred總數": 446,
+      "TP(正確)": 3,
+      "類別誤判(Miscls)": 2,
+      "漏檢(FN_BG)": 95,
+      "背景多檢(FP_BG)": 443,
+      "Precision": 0.0067,
+      "Recall": 0.03,
+      "F1": 0.011
+    }
+  ],
+  "extra_model_stats": {
+    "out_of_scope_4cls_filtered_counts": {
+      "CFO": 115481,
+      "BMFO": 103583,
+      "CS": 104394,
+      "HB": 11653
+    },
+    "out_of_scope_4cls_total_filtered": 335111
+  }
+}

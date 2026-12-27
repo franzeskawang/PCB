@@ -1,0 +1,27 @@
+# === 資料集與大型壓縮包（已另存於 HuggingFace Dataset: Pao-Shiou/PCB）===
+data/
+PCB_Project/data/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# === 模型權重（已另存於 HuggingFace Model: Pao-Shiou/PCB）===
+weights/
+PCB_Project/weights/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+
+# === 本機暫存與快取 ===
+PCB_Project/_local_work/
+_local_work/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+Thumbs.db

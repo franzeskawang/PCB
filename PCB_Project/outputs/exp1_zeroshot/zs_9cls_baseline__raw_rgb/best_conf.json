@@ -1,0 +1,37 @@
+{
+  "experiment_name": "zs_9cls_baseline__raw_rgb",
+  "model_name": "ds9cls_baseline_rgb",
+  "preprocess_name": "raw_rgb",
+  "best_conf": 0.14,
+  "conf_source": "max_macro_f1_sweep",
+  "sweep_best_conf_on_this_split": 0.14,
+  "matching": "two_stage_eval500",
+  "eval_scope": "full_image_after_tiling_merge",
+  "eval_resolution": 704,
+  "iou_thresh": 0.5,
+  "sweep_range": [
+    0.05,
+    0.95,
+    0.01
+  ],
+  "tile_config": {
+    "enabled": true,
+    "tile_size": 640,
+    "overlap": 0.25,
+    "min_box_area": 16.0,
+    "min_visibility": 0.35,
+    "bg_tile_ratio": 0.15,
+    "merge_strategy": "ios_nms",
+    "merge_iou_thresh": 0.5,
+    "merge_ios_thresh": 0.7
+  },
+  "macro_f1": 0.031512,
+  "macro_precision": 0.079629,
+  "macro_recall": 0.028,
+  "micro_f1": 0.001417,
+  "micro_precision": 0.000727,
+  "micro_recall": 0.027944,
+  "total_tp": 14,
+  "total_pred": 19254,
+  "total_gt": 501
+}
