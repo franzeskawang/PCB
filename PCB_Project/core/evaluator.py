@@ -26,7 +26,7 @@
 
 【相依關係】
 - 上游依賴：`core/tiling.py`、`core/plot_utils.py`、`models/base.py`。
-- 下游被誰呼叫：各實驗代跑 `.ipynb`（實驗 1 / 2 / 3 與未來新模型統一呼叫）。
+- 下游被誰呼叫：各主實驗 notebook 與未來新模型統一呼叫。
 ======================================================================
 """
 
@@ -577,7 +577,7 @@ def run_full_image_evaluation(
             f"[FAIL-FAST] 模型類別順序 ({class_names}) 與資料集 GT 類別 ({gt_categories}) 不一致！"
         )
 
-    # 若模型有統計範圍外類別（例如實驗 1 之 9 類模型），開始前先歸零
+    # 若模型有統計範圍外類別（例如 9 類模型），開始前先歸零
     if hasattr(detector, "reset_stats") and callable(getattr(detector, "reset_stats")):
         detector.reset_stats()
 
@@ -864,7 +864,7 @@ def _run_offline_smoke_test() -> None:
 
         @property
         def model_name(self) -> str:
-            return "mock_5cls_detector"
+            return "mock_detector"
 
         @property
         def class_names(self) -> list[str]:
@@ -913,7 +913,7 @@ def _run_offline_smoke_test() -> None:
         res = run_full_image_evaluation(
             detector=_MockDetector(lookup),
             cfg=EvalRunConfig(
-                experiment_name="selftest_5cls_copper_fixed",
+                experiment_name="selftest_copper_fixed",
                 full_eval_dir=fe,
                 eval_output_dir=tp / "out",
                 output_eval_dir=tp / "backup_out",
@@ -928,7 +928,7 @@ def _run_offline_smoke_test() -> None:
         assert res["active_conf_summary"]["best_conf"] == 0.50
         assert res["active_conf_summary"]["micro_f1"] == 1.0
         assert (tp / "backup_out" / "eval_results.json").is_file()
-    print("[OK] core/evaluator.py（5類 + Otsu前處理 + 固定門檻）閉環自檢通過！")
+    print("[OK] core/evaluator.py generic copper preprocessing and fixed-threshold self-check passed!")
 
 
 if __name__ == "__main__":

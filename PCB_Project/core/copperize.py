@@ -11,8 +11,6 @@
    - 整張 PCB 原圖必定同時包含銅線前景與底材背景，Otsu 門檻高度穩定。
    - 若在單一 640×640 切片上各自計算 Otsu，純背景切片或大面積鋪銅切片會導致門檻嚴重飄移。
 2. **訓練、驗證、測試與 Zero-shot 純推論全部共用本檔**：
-   - 實驗 1（`PCB_外部5類_純推論驗證.ipynb` 的「有銅色化」組）
-   - 實驗 2（`PCB_完整6類_微調_銅色化前處理.ipynb` 的離線切片準備與線上原圖評測）
    全部呼叫同一份 `recolor_copper` / `recolor_copper_pil`，確保零前處理飄移。
 3. **純像素色調轉換（零幾何改動）**：
    - 嚴格不縮放、不裁切、不旋轉、不收緊框，輸出解析度與輸入原圖完全相同。
@@ -30,10 +28,8 @@
 【相依關係】
 - 上游依賴：`numpy`、選用 `PIL.Image`（完全免 PyTorch、免 OpenCV）。
 - 下游被誰呼叫：
-  * `scripts/prepare_dataset_6cls.py`（產出實驗 2 完整 6 類之銅色化切片訓練／驗證集）
-  * `scripts/prepare_dataset_5cls.py`（早期外部 5 類銅色化切片與視覺對照預覽圖）
+  * `scripts/prepare_dataset_6cls.py` creates copper-tinted training and validation tiles for the active 6-class run.
   * `core/evaluator.py`（支援於原圖層級選擇性掛載 `image_preprocess_fn=recolor_copper_pil`）
-  * `notebooks/PCB_外部5類_純推論驗證.ipynb` 與 `notebooks/PCB_完整6類_微調_銅色化前處理.ipynb`
 ======================================================================
 """
 

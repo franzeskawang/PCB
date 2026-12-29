@@ -1,0 +1,195 @@
+{
+  "experiment_name": "pcb10_rfdetrl_morph_lora_replay_copper_val_wbf",
+  "preprocess_name": "otsu_copper",
+  "model_info": {
+    "model_name": "pcb10_rfdetrl_morph_lora_replay_copper",
+    "architecture": "RFDETRLarge + MorphFeatureFusionAdapter (5ch) + LoRA (merged, 10-class replay)",
+    "weights_file": "pcb10_rfdetrl_morph_lora_replay_copper_best_merged.pth",
+    "morph_config": {
+      "hidden_channels": 16,
+      "orig_ref_size": 226,
+      "orig_morph_radius": 1
+    },
+    "class_names": [
+      "SH",
+      "SP",
+      "SC",
+      "OP",
+      "MB",
+      "HB",
+      "CS",
+      "CFO",
+      "BMFO",
+      "MH"
+    ],
+    "num_classes": 10,
+    "eval_resolution": 704,
+    "eval_view": "exam_a_pku_6cls",
+    "projected_class_names": [
+      "MH",
+      "MB",
+      "OC",
+      "SH",
+      "SP",
+      "SC"
+    ],
+    "projected_num_classes": 6,
+    "merge_ablation_strategy": "wbf"
+  },
+  "tile_config": {
+    "enabled": true,
+    "tile_size": 640,
+    "overlap": 0.25,
+    "min_box_area": 16.0,
+    "min_visibility": 0.35,
+    "bg_tile_ratio": 0.15,
+    "merge_strategy": "wbf",
+    "merge_iou_thresh": 0.5,
+    "merge_ios_thresh": 0.7
+  },
+  "num_full_images": 120,
+  "total_tiles_inferred": 3300,
+  "elapsed_sec": 317.8,
+  "coco_metrics": {
+    "AP_50_95": 0.39875,
+    "AP_50": 0.92302,
+    "AP_75": 0.2657,
+    "AP_small": -1.0,
+    "AP_medium": 0.40135,
+    "AP_large": 0.35885,
+    "AR_max1": 0.10234,
+    "AR_max10": 0.50397,
+    "AR_max100": 0.50496,
+    "AR_small": -1.0,
+    "AR_medium": 0.50832,
+    "AR_large": 0.45125,
+    "per_class_AP_50_95": {
+      "MH": 0.4947,
+      "MB": 0.323,
+      "OC": 0.4632,
+      "SH": 0.2916,
+      "SP": 0.3712,
+      "SC": 0.4487
+    },
+    "per_class_AP_50": {
+      "MH": 0.9684,
+      "MB": 0.8677,
+      "OC": 0.9567,
+      "SH": 0.8002,
+      "SP": 0.9534,
+      "SC": 0.9916
+    }
+  },
+  "active_conf_summary": {
+    "experiment_name": "pcb10_rfdetrl_morph_lora_replay_copper_val_wbf",
+    "model_name": "pcb10_rfdetrl_morph_lora_replay_copper__exam_a_pku_6cls__wbf",
+    "preprocess_name": "otsu_copper",
+    "best_conf": 0.72,
+    "conf_source": "max_macro_f1_sweep",
+    "sweep_best_conf_on_this_split": 0.72,
+    "matching": "two_stage_eval500",
+    "eval_scope": "full_image_after_tiling_merge",
+    "eval_resolution": 704,
+    "iou_thresh": 0.5,
+    "sweep_range": [
+      0.05,
+      0.95,
+      0.01
+    ],
+    "tile_config": {
+      "enabled": true,
+      "tile_size": 640,
+      "overlap": 0.25,
+      "min_box_area": 16.0,
+      "min_visibility": 0.35,
+      "bg_tile_ratio": 0.15,
+      "merge_strategy": "wbf",
+      "merge_iou_thresh": 0.5,
+      "merge_ios_thresh": 0.7
+    },
+    "macro_f1": 0.872988,
+    "macro_precision": 0.958591,
+    "macro_recall": 0.805492,
+    "micro_f1": 0.875226,
+    "micro_precision": 0.958416,
+    "micro_recall": 0.805324,
+    "total_tp": 484,
+    "total_pred": 505,
+    "total_gt": 601
+  },
+  "per_class_metrics": [
+    {
+      "Class": "MH",
+      "GT總數": 99,
+      "Pred總數": 91,
+      "TP(正確)": 90,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 9,
+      "背景多檢(FP_BG)": 1,
+      "Precision": 0.989,
+      "Recall": 0.9091,
+      "F1": 0.9474
+    },
+    {
+      "Class": "MB",
+      "GT總數": 100,
+      "Pred總數": 81,
+      "TP(正確)": 76,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 24,
+      "背景多檢(FP_BG)": 5,
+      "Precision": 0.9383,
+      "Recall": 0.76,
+      "F1": 0.8398
+    },
+    {
+      "Class": "OC",
+      "GT總數": 101,
+      "Pred總數": 70,
+      "TP(正確)": 69,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 32,
+      "背景多檢(FP_BG)": 1,
+      "Precision": 0.9857,
+      "Recall": 0.6832,
+      "F1": 0.807
+    },
+    {
+      "Class": "SH",
+      "GT總數": 100,
+      "Pred總數": 86,
+      "TP(正確)": 78,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 22,
+      "背景多檢(FP_BG)": 8,
+      "Precision": 0.907,
+      "Recall": 0.78,
+      "F1": 0.8387
+    },
+    {
+      "Class": "SP",
+      "GT總數": 100,
+      "Pred總數": 80,
+      "TP(正確)": 77,
+      "類別誤判(Miscls)": 3,
+      "漏檢(FN_BG)": 20,
+      "背景多檢(FP_BG)": 3,
+      "Precision": 0.9625,
+      "Recall": 0.77,
+      "F1": 0.8556
+    },
+    {
+      "Class": "SC",
+      "GT總數": 101,
+      "Pred總數": 97,
+      "TP(正確)": 94,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 7,
+      "背景多檢(FP_BG)": 0,
+      "Precision": 0.9691,
+      "Recall": 0.9307,
+      "F1": 0.9495
+    }
+  ],
+  "extra_model_stats": {}
+}

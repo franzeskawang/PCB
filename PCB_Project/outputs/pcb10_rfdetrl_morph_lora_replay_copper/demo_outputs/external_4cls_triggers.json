@@ -1,0 +1,115 @@
+{
+  "experiment_name": "pcb10_rfdetrl_morph_lora_replay_copper",
+  "scope": "PKU full_test (120 images, post IoS-NMS deduplicated 10-class predictions)",
+  "active_conf_pku": 0.72,
+  "min_score_recorded": 0.05,
+  "score_quantiles_above_min_score": {
+    "HB": {
+      "count": 157,
+      "min": 0.0531,
+      "p25": 0.1436,
+      "median": 0.1745,
+      "p75": 0.2102,
+      "p90": 0.2907,
+      "max": 0.7454
+    },
+    "CS": {
+      "count": 0,
+      "min": null,
+      "p25": null,
+      "median": null,
+      "p75": null,
+      "p90": null,
+      "max": null
+    },
+    "CFO": {
+      "count": 506,
+      "min": 0.05,
+      "p25": 0.0537,
+      "median": 0.0552,
+      "p75": 0.176,
+      "p90": 0.2812,
+      "max": 0.2959
+    },
+    "BMFO": {
+      "count": 207,
+      "min": 0.05,
+      "p25": 0.0515,
+      "median": 0.0585,
+      "p75": 0.0692,
+      "p90": 0.0792,
+      "max": 0.3339
+    }
+  },
+  "trigger_counts_by_threshold": {
+    "conf>=0.10": {
+      "total_boxes": 382,
+      "images_with_trigger": 119,
+      "per_class_counts": {
+        "HB": 138,
+        "CS": 0,
+        "CFO": 228,
+        "BMFO": 16
+      }
+    },
+    "conf>=0.25": {
+      "total_boxes": 124,
+      "images_with_trigger": 99,
+      "per_class_counts": {
+        "HB": 25,
+        "CS": 0,
+        "CFO": 97,
+        "BMFO": 2
+      }
+    },
+    "conf>=0.50": {
+      "total_boxes": 2,
+      "images_with_trigger": 2,
+      "per_class_counts": {
+        "HB": 2,
+        "CS": 0,
+        "CFO": 0,
+        "BMFO": 0
+      }
+    },
+    "conf>=0.72": {
+      "total_boxes": 1,
+      "images_with_trigger": 1,
+      "per_class_counts": {
+        "HB": 1,
+        "CS": 0,
+        "CFO": 0,
+        "BMFO": 0
+      }
+    }
+  },
+  "triggered_images_at_active_conf": [
+    {
+      "image_name": "12_missing_hole_08.jpg",
+      "num_external_4cls_boxes": 1,
+      "max_score": 0.7454,
+      "classes_triggered": [
+        "HB"
+      ],
+      "boxes": [
+        {
+          "class_id": 5,
+          "class_name": "HB",
+          "score": 0.7454173564910889,
+          "bbox_xyxy": [
+            875.4306640625,
+            257.6949768066406,
+            932.1865844726562,
+            315.1559753417969
+          ],
+          "bbox_xywh": [
+            875.4306640625,
+            257.6949768066406,
+            56.75592041015625,
+            57.46099853515625
+          ]
+        }
+      ]
+    }
+  ]
+}

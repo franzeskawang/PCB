@@ -1,0 +1,55 @@
+{
+  "experiment_name": "pcb10_rfdetrl_morph_lora_replay_copper",
+  "exam": "Exam B: DsPCBSD+ 9-Class Anti-Forgetting Validation (2051 images, raw RGB, no tiling)",
+  "overall_9cls_AP_50": 0.86219,
+  "overall_9cls_AP_50_95": 0.53618,
+  "best_conf_dspcbsd": 0.44,
+  "macro_f1_9cls": 0.818845,
+  "micro_f1_9cls": 0.818974,
+  "unique_4cls_metrics": {
+    "HB": {
+      "AP_50": 0.9758,
+      "AP_50_95": 0.8365,
+      "Precision": 0.943,
+      "Recall": 0.926,
+      "F1": 0.9344,
+      "GT": 608,
+      "TP": 563,
+      "FN_BG": 44,
+      "FP_BG": 31
+    },
+    "CS": {
+      "AP_50": 0.7785,
+      "AP_50_95": 0.5134,
+      "Precision": 0.7365,
+      "Recall": 0.7299,
+      "F1": 0.7332,
+      "GT": 448,
+      "TP": 327,
+      "FN_BG": 118,
+      "FP_BG": 112
+    },
+    "CFO": {
+      "AP_50": 0.7692,
+      "AP_50_95": 0.4767,
+      "Precision": 0.771,
+      "Recall": 0.7163,
+      "F1": 0.7426,
+      "GT": 423,
+      "TP": 303,
+      "FN_BG": 99,
+      "FP_BG": 71
+    },
+    "BMFO": {
+      "AP_50": 0.8987,
+      "AP_50_95": 0.4959,
+      "Precision": 0.86,
+      "Recall": 0.8699,
+      "F1": 0.8649,
+      "GT": 346,
+      "TP": 301,
+      "FN_BG": 35,
+      "FP_BG": 41
+    }
+  }
+}

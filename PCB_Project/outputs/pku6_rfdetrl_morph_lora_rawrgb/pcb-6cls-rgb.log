@@ -1,0 +1,349 @@
+[{"stream_name":"stderr","time":7.344099503,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.344172934,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.344180272,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.344184378,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.947995892,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.948036841,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.94804649,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.948049951,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.258247712,"data":"[INFO] 偵測到執行環境：kaggle\n"}
+,{"stream_name":"stdout","time":11.128092093,"data":"[OK] 執行平台             : kaggle\n"}
+,{"stream_name":"stdout","time":11.128123923,"data":"[OK] 自動定位專案根目錄   : /kaggle/input/datasets/e24056776/pcb-project/PCB_Project\n"}
+,{"stream_name":"stdout","time":11.128129857,"data":"[OK] 有效資料集目錄       : /kaggle/input/datasets/e24056776/pcb-project/PCB_Project/data/pku_6cls_6_2_2_dataset\n"}
+,{"stream_name":"stdout","time":11.128134254,"data":"[OK] 暫存工作目錄         : /tmp/pcb_work\n"}
+,{"stream_name":"stdout","time":11.128138077,"data":"[OK] 9 類起始權重路徑     : /kaggle/input/datasets/e24056776/pcb-project/PCB_Project/weights/pcb_morph_lora_best_merged.pth\n"}
+,{"stream_name":"stdout","time":11.128142654,"data":"[OK] 結果輸出存檔目錄     : /kaggle/working/outputs/pku6_rfdetrl_morph_lora_rawrgb\n"}
+,{"stream_name":"stderr","time":15.592669763,"data":"W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)\n"}
+,{"stream_name":"stderr","time":15.795500598,"data":"W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)\n"}
+,{"stream_name":"stderr","time":15.795561123,"data":"\n"}
+,{"stream_name":"stderr","time":15.795567518,"data":"W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)\n"}
+,{"stream_name":"stdout","time":25.968979904,"data":"Found existing installation: torchao 0.10.0\n"}
+,{"stream_name":"stdout","time":26.038618994,"data":"Uninstalling torchao-0.10.0:\n"}
+,{"stream_name":"stdout","time":26.171382873,"data":"Found existing installation: torchao 0.10.0\n"}
+,{"stream_name":"stdout","time":26.171438558,"data":"Uninstalling torchao-0.10.0:\n"}
+,{"stream_name":"stdout","time":26.346375511,"data":"  Successfully uninstalled torchao-0.10.0\n"}
+,{"stream_name":"stdout","time":26.548988188,"data":"  Successfully uninstalled torchao-0.10.0\n"}
+,{"stream_name":"stderr","time":31.355297067,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":31.355329433,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":31.557445137,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":31.557478559,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":31.557483569,"data":"\n"}
+,{"stream_name":"stderr","time":31.557486849,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":31.557490584,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":33.048464337,"data":"[OK] 繁體中文字型設定完成：Noto Sans CJK JP\n"}
+,{"stream_name":"stderr","time":72.334385657,"data":"/usr/local/lib/python3.13/dist-packages/rfdetr/models/weights.py:258: FutureWarning: target=True is deprecated since `v0.8`; use `TargetMode.ARGS_REMAP` instead. Will be removed in `v1.0`.\n"}
+,{"stream_name":"stderr","time":72.334451766,"data":"  @deprecated(target=True, args_mapping={\"train_config\": None}, deprecated_in=\"1.7.0\", remove_in=\"1.9.0\", num_warns=-1)\n"}
+,{"stream_name":"stderr","time":72.334460101,"data":"\n"}
+,{"stream_name":"stderr","time":72.334465094,"data":"/usr/local/lib/python3.13/dist-packages/rfdetr/models/weights.py:258: FutureWarning: target=True is deprecated since `v0.8`; use `TargetMode.ARGS_REMAP` instead. Will be removed in `v1.0`.\n"}
+,{"stream_name":"stderr","time":72.334470685,"data":"  @deprecated(target=True, args_mapping={\"train_config\": None}, deprecated_in=\"1.7.0\", remove_in=\"1.9.0\", num_warns=-1)\n"}
+,{"stream_name":"stdout","time":72.805986444,"data":"=== [Preflight-6Cls] 開始執行 Fail-Fast 環境、權重與完整 6 類 6/2/2 母板防洩漏驗證 ===\n"}
+,{"stream_name":"stdout","time":73.02602563,"data":"  [1/5] GPU 檢查通過      : {'cuda_available': True, 'torch_version': '2.11.0+cu130', 'cuda_version': '13.0', 'gpu_name': 'Tesla T4', 'vram_gb': 14.56, 'bf16_supported': True}\n"}
+,{"stream_name":"stdout","time":73.0260621,"data":"  [2/5] 套件依賴檢查通過  : {'rfdetr': '1.8.3', 'supervision': '0.29.1', 'peft': '0.21.2', 'pytorch-lightning': '2.6.6', 'pycocotools': '2.0.11'}\n"}
+,{"stream_name":"stdout","time":73.026069752,"data":"  [3/5] 關鍵檔案檢查通過  : ['pcb_morph_lora_best_merged.pth (128.05 MB)']\n"}
+,{"stream_name":"stdout","time":81.559231507,"data":"  [4/5] 6類防洩漏通過     : train_boards=['01', '04', '05', '06', '09', '10'] | val_boards=['08', '11'] | test_boards=['07', '12'] | tiles(train=3395, valid=1272) | full_val=120 張 / full_test=120 張 (603 框)\n"}
+,{"stream_name":"stdout","time":81.559274243,"data":"  [5/5] 存檔目錄檢查通過  : {'drive_checked': True, 'drive_save_dir': '/kaggle/working/outputs/pku6_rfdetrl_morph_lora_rawrgb', 'writable': True}\n"}
+,{"stream_name":"stdout","time":81.559284227,"data":"=== [Preflight-6Cls] 全部檢查通過！ ===\n"}
+,{"stream_name":"stderr","time":84.860252766,"data":"Seed set to 42\n"}
+,{"stream_name":"stderr","time":84.860293665,"data":"\n"}
+,{"stream_name":"stderr","time":84.860299453,"data":"Seed set to 42\n"}
+,{"stream_name":"stderr","time":84.874775047,"data":"/usr/local/lib/python3.13/dist-packages/pydantic/main.py:129: PretrainWeightsCompatibilityWarning: RFDETRLargeConfig was instantiated with pretrain_weights=None. The model will be initialised from scratch, which typically produces lower accuracy than fine-tuning from the published checkpoint ('rf-detr-large-2026.pth').\n"}
+,{"stream_name":"stderr","time":84.874817285,"data":"  'validate_assignment': lambda model, name, val: model.__pydantic_validator__.validate_assignment(model, name, val),  # pyright: ignore[reportAssignmentType]\n"}
+,{"stream_name":"stderr","time":84.874822826,"data":"/usr/local/lib/python3.13/dist-packages/pydantic/main.py:280: PretrainWeightsCompatibilityWarning: RFDETRLargeConfig was instantiated with pretrain_weights=None. The model will be initialised from scratch, which typically produces lower accuracy than fine-tuning from the published checkpoint ('rf-detr-large-2026.pth').\n"}
+,{"stream_name":"stderr","time":84.874827019,"data":"  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)\n"}
+,{"stream_name":"stderr","time":84.874830196,"data":"[2026-12-25 18:25:25] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":84.874833897,"data":"\n"}
+,{"stream_name":"stderr","time":84.874837104,"data":"/usr/local/lib/python3.13/dist-packages/pydantic/main.py:129: PretrainWeightsCompatibilityWarning: RFDETRLargeConfig was instantiated with pretrain_weights=None. The model will be initialised from scratch, which typically produces lower accuracy than fine-tuning from the published checkpoint ('rf-detr-large-2026.pth').\n"}
+,{"stream_name":"stderr","time":84.874841131,"data":"  'validate_assignment': lambda model, name, val: model.__pydantic_validator__.validate_assignment(model, name, val),  # pyright: ignore[reportAssignmentType]\n"}
+,{"stream_name":"stderr","time":84.874845001,"data":"/usr/local/lib/python3.13/dist-packages/pydantic/main.py:280: PretrainWeightsCompatibilityWarning: RFDETRLargeConfig was instantiated with pretrain_weights=None. The model will be initialised from scratch, which typically produces lower accuracy than fine-tuning from the published checkpoint ('rf-detr-large-2026.pth').\n"}
+,{"stream_name":"stderr","time":84.874849254,"data":"  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)\n"}
+,{"stream_name":"stderr","time":84.874853727,"data":"[2026-12-25 18:25:25] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":84.875787609,"data":"[2026-12-25 18:25:25] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":84.875804878,"data":"\n"}
+,{"stream_name":"stderr","time":84.875812641,"data":"[2026-12-25 18:25:25] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":85.627316999,"data":"[2026-12-25 18:25:26] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":85.627371951,"data":"\n"}
+,{"stream_name":"stderr","time":85.627378264,"data":"[2026-12-25 18:25:26] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":85.628465839,"data":"[2026-12-25 18:25:26] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":85.628495591,"data":"\n"}
+,{"stream_name":"stderr","time":85.628500221,"data":"[2026-12-25 18:25:26] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stdout","time":85.827513707,"data":"[OK] 9類→6類部分 Warm-start 起始權重已備妥：{'exact_loaded_base_keys': 482, 'partial_warm_start_head_keys': ['transformer.enc_out_class_embed.0.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.0.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.1.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.1.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.2.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.2.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.3.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.3.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.4.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.4.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.5.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.5.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.6.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.6.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.7.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.7.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.8.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.8.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.9.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.9.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.10.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.10.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.11.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.11.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.12.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'transformer.enc_out_class_embed.12.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)', 'class_embed.weight: (10, 256) -\u003e (7, 256) (5 shared + bg, MH=default_init)', 'class_embed.bias: (10,) -\u003e (7,) (5 shared + bg, MH=default_init)'], 'dst_to_src_class_mapping': {'1:MB': 4, '2:OC': 3, '3:SH': 0, '4:SP': 1, '5:SC': 2}, 'default_init_new_classes': ['0:MH'], 'inherited_morph_adapter_keys': 5, 'morph_adapter_init_mode': 'inherited_from_9cls_exp'}\n"}
+,{"stream_name":"stderr","time":86.162481282,"data":"[2026-12-25 18:25:27] [WARNING] rf-detr - load_pretrain_weights: checkpoint lacks args.num_queries / args.group_detr; falling back to flat slice. With group_detr=13 this may scramble per-group query structure if the checkpoint was trained with group_detr \u003e 1.\n"}
+,{"stream_name":"stderr","time":86.162519772,"data":"\n"}
+,{"stream_name":"stderr","time":86.162524937,"data":"[2026-12-25 18:25:27] [WARNING] rf-detr - load_pretrain_weights: checkpoint lacks args.num_queries / args.group_detr; falling back to flat slice. With group_detr=13 this may scramble per-group query structure if the checkpoint was trained with group_detr \u003e 1.\n"}
+,{"stream_name":"stderr","time":86.305754986,"data":"[2026-12-25 18:25:27] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":86.305788799,"data":"\n"}
+,{"stream_name":"stderr","time":86.305793702,"data":"[2026-12-25 18:25:27] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":86.307658003,"data":"[2026-12-25 18:25:27] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":86.307680998,"data":"\n"}
+,{"stream_name":"stderr","time":86.30768553,"data":"[2026-12-25 18:25:27] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":86.893066725,"data":"[2026-12-25 18:25:27] [WARNING] rf-detr - load_pretrain_weights: checkpoint lacks args.num_queries / args.group_detr; falling back to flat slice. With group_detr=13 this may scramble per-group query structure if the checkpoint was trained with group_detr \u003e 1.\n"}
+,{"stream_name":"stderr","time":86.893110227,"data":"\n"}
+,{"stream_name":"stderr","time":86.893115112,"data":"[2026-12-25 18:25:27] [WARNING] rf-detr - load_pretrain_weights: checkpoint lacks args.num_queries / args.group_detr; falling back to flat slice. With group_detr=13 this may scramble per-group query structure if the checkpoint was trained with group_detr \u003e 1.\n"}
+,{"stream_name":"stderr","time":87.00694225,"data":"Using bfloat16 Automatic Mixed Precision (AMP)\n"}
+,{"stream_name":"stderr","time":87.006968069,"data":"\n"}
+,{"stream_name":"stderr","time":87.006973205,"data":"Using bfloat16 Automatic Mixed Precision (AMP)\n"}
+,{"stream_name":"stderr","time":87.071073137,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stderr","time":87.071097594,"data":"\n"}
+,{"stream_name":"stderr","time":87.071102637,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stderr","time":87.07308131,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":87.073097946,"data":"\n"}
+,{"stream_name":"stderr","time":87.073102274,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":87.074237255,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":87.074254102,"data":"\n"}
+,{"stream_name":"stderr","time":87.074258567,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stdout","time":87.080261232,"data":"[OK] 已從 9 類實驗組權重完整承接 MorphFeatureFusionAdapter 權重（strict=True）！\n"}
+,{"stream_name":"stdout","time":87.080277639,"data":"=== 模型參數統計（確認 LoRA 主幹凍結與膨脹／侵蝕融合層狀態）===\n"}
+,{"stream_name":"stdout","time":87.080282538,"data":"  morph_adapter            總參數=        803 | 可訓練=        803 (100.00%)\n"}
+,{"stream_name":"stdout","time":87.080296977,"data":"  backbone_lora            總參數=    456,192 | 可訓練=    456,192 (100.00%)\n"}
+,{"stream_name":"stdout","time":87.080301946,"data":"  backbone_base            總參數= 22,214,400 | 可訓練=          0 (  0.00%)\n"}
+,{"stream_name":"stdout","time":87.080305737,"data":"  projector_decoder_head   總參數= 11,287,562 | 可訓練= 11,287,562 (100.00%)\n"}
+,{"stream_name":"stdout","time":87.080309338,"data":"  合計                       總參數= 33,958,957 | 可訓練= 11,744,557 ( 34.58%)\n"}
+,{"stream_name":"stdout","time":87.08031293,"data":"\n"}
+,{"stream_name":"stdout","time":87.08031651,"data":"開始完整 6 類微調訓練 [pku6_rfdetrl_morph_lora_rawrgb]（preprocess=raw_rgb, max_epochs=25, eff_batch=16）...\n"}
+,{"stream_name":"stdout","time":87.080320455,"data":"[2026-12-25 18:25:28] [INFO] rf-detr - Building Roboflow train dataset with square resize at resolution 640\n"}
+,{"stream_name":"stdout","time":87.081157341,"data":"[2026-12-25 18:25:28] [INFO] rf-detr - Using multi-scale training with square resize and scales: [800]\n"}
+,{"stream_name":"stdout","time":87.085502183,"data":"[2026-12-25 18:25:28] [INFO] rf-detr - Built 1 Albumentations transforms from config\n"}
+,{"stream_name":"stderr","time":87.08641882,"data":"/usr/local/lib/python3.13/dist-packages/lightning_fabric/loggers/csv_logs.py:268: Experiment logs directory /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/ exists and is not empty. Previous log files in this directory will be deleted when the new ones are saved!\n"}
+,{"stream_name":"stderr","time":87.086435478,"data":"[2026-12-25 18:25:28] [WARNING] rf-detr - Keypoint pipeline: 'HorizontalFlip' performs a horizontal flip but no keypoint flip pairs were configured. The transform has been disabled to prevent incorrect keypoint annotations. Remove 'HorizontalFlip' from your augmentation config or provide keypoint_flip_pairs.\n"}
+,{"stream_name":"stderr","time":87.086441374,"data":"\n"}
+,{"stream_name":"stderr","time":87.086444984,"data":"/usr/local/lib/python3.13/dist-packages/lightning_fabric/loggers/csv_logs.py:268: Experiment logs directory /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/ exists and is not empty. Previous log files in this directory will be deleted when the new ones are saved!\n"}
+,{"stream_name":"stderr","time":87.086449168,"data":"[2026-12-25 18:25:28] [WARNING] rf-detr - Keypoint pipeline: 'HorizontalFlip' performs a horizontal flip but no keypoint flip pairs were configured. The transform has been disabled to prevent incorrect keypoint annotations. Remove 'HorizontalFlip' from your augmentation config or provide keypoint_flip_pairs.\n"}
+,{"stream_name":"stdout","time":87.125358877,"data":"loading annotations into memory...\n"}
+,{"stream_name":"stdout","time":87.125379739,"data":"Done (t=0.02s)\n"}
+,{"stream_name":"stdout","time":87.125384419,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":87.125388258,"data":"index created!\n"}
+,{"stream_name":"stdout","time":87.12539162,"data":"[2026-12-25 18:25:28] [INFO] rf-detr - Building Roboflow val dataset with square resize at resolution 640\n"}
+,{"stream_name":"stdout","time":87.126223607,"data":"[2026-12-25 18:25:28] [INFO] rf-detr - Using multi-scale training with square resize and scales: [800]\n"}
+,{"stream_name":"stdout","time":87.127736695,"data":"[2026-12-25 18:25:28] [INFO] rf-detr - Built 1 Albumentations transforms from config\n"}
+,{"stream_name":"stdout","time":87.204033174,"data":"loading annotations into memory...\n"}
+,{"stream_name":"stdout","time":87.204062184,"data":"Done (t=0.01s)\n"}
+,{"stream_name":"stdout","time":87.204065815,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":87.204237194,"data":"index created!\n"}
+,{"stream_name":"stderr","time":87.606076418,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/callbacks/model_checkpoint.py:881: Checkpoint directory /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb exists and is not empty.\n"}
+,{"stream_name":"stderr","time":87.606109716,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stderr","time":87.606113372,"data":"\n"}
+,{"stream_name":"stderr","time":87.606115718,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/callbacks/model_checkpoint.py:881: Checkpoint directory /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb exists and is not empty.\n"}
+,{"stream_name":"stderr","time":87.606118397,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stderr","time":87.729004167,"data":"Loading `train_dataloader` to estimate number of stepping batches.\n"}
+,{"stream_name":"stderr","time":87.729060113,"data":"\n"}
+,{"stream_name":"stderr","time":87.729065771,"data":"Loading `train_dataloader` to estimate number of stepping batches.\n"}
+,{"stream_name":"stderr","time":87.801974153,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":87.802002788,"data":"\n"}
+,{"stream_name":"stderr","time":87.80200745,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":87.86749738,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/model_summary/model_summary.py:242: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.\n"}
+,{"stream_name":"stderr","time":87.867528394,"data":"\n"}
+,{"stream_name":"stderr","time":87.867533559,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/model_summary/model_summary.py:242: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.\n"}
+,{"stream_name":"stdout","time":95.627051874,"data":"[2026-12-25 18:25:36] [INFO] rf-detr - Best EMA mAP improved to 0.0025 (epoch 0)\n"}
+,{"stream_name":"stderr","time":1731.564320106,"data":"Metric __rfdetr_effective_map__ improved. New best score: 0.095\n"}
+,{"stream_name":"stderr","time":1731.564425919,"data":"\n"}
+,{"stream_name":"stderr","time":1731.564431327,"data":"Metric __rfdetr_effective_map__ improved. New best score: 0.095\n"}
+,{"stream_name":"stdout","time":1731.736518773,"data":"[2026-12-25 18:52:52] [INFO] rf-detr - Best regular checkpoint saved to /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/checkpoint_best_regular.pth (epoch 0, monitor=val/mAP_50_95, value=0.101504)\n"}
+,{"stream_name":"stdout","time":1731.958052149,"data":"[2026-12-25 18:52:53] [INFO] rf-detr - Best EMA mAP improved to 0.0953 (epoch 0)\n"}
+,{"stream_name":"stderr","time":3363.583555271,"data":"Metric __rfdetr_effective_map__ improved by 0.181 \u003e= min_delta = 0.001. New best score: 0.276\n"}
+,{"stream_name":"stderr","time":3363.583596246,"data":"\n"}
+,{"stream_name":"stderr","time":3363.583601705,"data":"Metric __rfdetr_effective_map__ improved by 0.181 \u003e= min_delta = 0.001. New best score: 0.276\n"}
+,{"stream_name":"stdout","time":3363.770591105,"data":"[2026-12-25 19:20:04] [INFO] rf-detr - Best regular checkpoint saved to /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/checkpoint_best_regular.pth (epoch 1, monitor=val/mAP_50_95, value=0.295518)\n"}
+,{"stream_name":"stdout","time":3363.982161447,"data":"[2026-12-25 19:20:05] [INFO] rf-detr - Best EMA mAP improved to 0.2759 (epoch 1)\n"}
+,{"stream_name":"stderr","time":4970.815568411,"data":"Metric __rfdetr_effective_map__ improved by 0.085 \u003e= min_delta = 0.001. New best score: 0.361\n"}
+,{"stream_name":"stderr","time":4970.815626863,"data":"\n"}
+,{"stream_name":"stderr","time":4970.815635131,"data":"Metric __rfdetr_effective_map__ improved by 0.085 \u003e= min_delta = 0.001. New best score: 0.361\n"}
+,{"stream_name":"stdout","time":4971.030352534,"data":"[2026-12-25 19:46:52] [INFO] rf-detr - Best regular checkpoint saved to /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/checkpoint_best_regular.pth (epoch 2, monitor=val/mAP_50_95, value=0.372481)\n"}
+,{"stream_name":"stdout","time":4971.261130248,"data":"[2026-12-25 19:46:52] [INFO] rf-detr - Best EMA mAP improved to 0.3609 (epoch 2)\n"}
+,{"stream_name":"stderr","time":6633.889565123,"data":"Metric __rfdetr_effective_map__ improved by 0.042 \u003e= min_delta = 0.001. New best score: 0.403\n"}
+,{"stream_name":"stderr","time":6633.889616248,"data":"\n"}
+,{"stream_name":"stderr","time":6633.88962262,"data":"Metric __rfdetr_effective_map__ improved by 0.042 \u003e= min_delta = 0.001. New best score: 0.403\n"}
+,{"stream_name":"stdout","time":6634.102895355,"data":"[2026-12-25 20:14:35] [INFO] rf-detr - Best regular checkpoint saved to /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/checkpoint_best_regular.pth (epoch 3, monitor=val/mAP_50_95, value=0.415759)\n"}
+,{"stream_name":"stdout","time":6634.322844992,"data":"[2026-12-25 20:14:35] [INFO] rf-detr - Best EMA mAP improved to 0.4033 (epoch 3)\n"}
+,{"stream_name":"stderr","time":8288.998846175,"data":"Metric __rfdetr_effective_map__ improved by 0.024 \u003e= min_delta = 0.001. New best score: 0.428\n"}
+,{"stream_name":"stderr","time":8288.998883719,"data":"\n"}
+,{"stream_name":"stderr","time":8288.998889808,"data":"Metric __rfdetr_effective_map__ improved by 0.024 \u003e= min_delta = 0.001. New best score: 0.428\n"}
+,{"stream_name":"stdout","time":8289.214161092,"data":"[2026-12-25 20:42:10] [INFO] rf-detr - Best regular checkpoint saved to /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/checkpoint_best_regular.pth (epoch 4, monitor=val/mAP_50_95, value=0.436763)\n"}
+,{"stream_name":"stdout","time":8289.4147151,"data":"[2026-12-25 20:42:10] [INFO] rf-detr - Best EMA mAP improved to 0.4276 (epoch 4)\n"}
+,{"stream_name":"stderr","time":9946.528040401,"data":"Metric __rfdetr_effective_map__ improved by 0.018 \u003e= min_delta = 0.001. New best score: 0.446\n"}
+,{"stream_name":"stderr","time":9946.528089641,"data":"\n"}
+,{"stream_name":"stderr","time":9946.528095664,"data":"Metric __rfdetr_effective_map__ improved by 0.018 \u003e= min_delta = 0.001. New best score: 0.446\n"}
+,{"stream_name":"stdout","time":9946.764797509,"data":"[2026-12-25 21:09:47] [INFO] rf-detr - Best EMA mAP improved to 0.4457 (epoch 5)\n"}
+,{"stream_name":"stderr","time":11576.340365837,"data":"Metric __rfdetr_effective_map__ improved by 0.006 \u003e= min_delta = 0.001. New best score: 0.452\n"}
+,{"stream_name":"stderr","time":11576.340402367,"data":"\n"}
+,{"stream_name":"stderr","time":11576.340407833,"data":"Metric __rfdetr_effective_map__ improved by 0.006 \u003e= min_delta = 0.001. New best score: 0.452\n"}
+,{"stream_name":"stdout","time":11576.550007817,"data":"[2026-12-25 21:36:57] [INFO] rf-detr - Best regular checkpoint saved to /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/checkpoint_best_regular.pth (epoch 6, monitor=val/mAP_50_95, value=0.44694)\n"}
+,{"stream_name":"stdout","time":11576.759965242,"data":"[2026-12-25 21:36:57] [INFO] rf-detr - Best EMA mAP improved to 0.4518 (epoch 6)\n"}
+,{"stream_name":"stderr","time":13162.034932131,"data":"Metric __rfdetr_effective_map__ improved by 0.013 \u003e= min_delta = 0.001. New best score: 0.465\n"}
+,{"stream_name":"stderr","time":13162.0349929,"data":"\n"}
+,{"stream_name":"stderr","time":13162.034999819,"data":"Metric __rfdetr_effective_map__ improved by 0.013 \u003e= min_delta = 0.001. New best score: 0.465\n"}
+,{"stream_name":"stdout","time":13162.244269787,"data":"[2026-12-25 22:03:23] [INFO] rf-detr - Best regular checkpoint saved to /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/checkpoint_best_regular.pth (epoch 7, monitor=val/mAP_50_95, value=0.468326)\n"}
+,{"stream_name":"stdout","time":13162.444485175,"data":"[2026-12-25 22:03:23] [INFO] rf-detr - Best EMA mAP improved to 0.4646 (epoch 7)\n"}
+,{"stream_name":"stderr","time":14794.360881432,"data":"Metric __rfdetr_effective_map__ improved by 0.004 \u003e= min_delta = 0.001. New best score: 0.469\n"}
+,{"stream_name":"stderr","time":14794.360921299,"data":"\n"}
+,{"stream_name":"stderr","time":14794.36092799,"data":"Metric __rfdetr_effective_map__ improved by 0.004 \u003e= min_delta = 0.001. New best score: 0.469\n"}
+,{"stream_name":"stdout","time":14794.61225191,"data":"[2026-12-25 22:30:35] [INFO] rf-detr - Best EMA mAP improved to 0.4691 (epoch 8)\n"}
+,{"stream_name":"stderr","time":16417.045376306,"data":"Metric __rfdetr_effective_map__ improved by 0.002 \u003e= min_delta = 0.001. New best score: 0.471\n"}
+,{"stream_name":"stderr","time":16417.045421928,"data":"\n"}
+,{"stream_name":"stderr","time":16417.0454264,"data":"Metric __rfdetr_effective_map__ improved by 0.002 \u003e= min_delta = 0.001. New best score: 0.471\n"}
+,{"stream_name":"stdout","time":16417.263484203,"data":"[2026-12-25 22:57:38] [INFO] rf-detr - Best EMA mAP improved to 0.4714 (epoch 9)\n"}
+,{"stream_name":"stderr","time":18073.350605299,"data":"Metric __rfdetr_effective_map__ improved by 0.004 \u003e= min_delta = 0.001. New best score: 0.475\n"}
+,{"stream_name":"stderr","time":18073.350643,"data":"\n"}
+,{"stream_name":"stderr","time":18073.350648618,"data":"Metric __rfdetr_effective_map__ improved by 0.004 \u003e= min_delta = 0.001. New best score: 0.475\n"}
+,{"stream_name":"stdout","time":18073.547177697,"data":"[2026-12-25 23:25:14] [INFO] rf-detr - Best regular checkpoint saved to /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/checkpoint_best_regular.pth (epoch 10, monitor=val/mAP_50_95, value=0.477256)\n"}
+,{"stream_name":"stdout","time":18073.748681895,"data":"[2026-12-25 23:25:14] [INFO] rf-detr - Best EMA mAP improved to 0.4749 (epoch 10)\n"}
+,{"stream_name":"stderr","time":19724.08715259,"data":"Metric __rfdetr_effective_map__ improved by 0.003 \u003e= min_delta = 0.001. New best score: 0.478\n"}
+,{"stream_name":"stderr","time":19724.087222972,"data":"\n"}
+,{"stream_name":"stderr","time":19724.087228472,"data":"Metric __rfdetr_effective_map__ improved by 0.003 \u003e= min_delta = 0.001. New best score: 0.478\n"}
+,{"stream_name":"stdout","time":19724.302556162,"data":"[2026-12-25 23:52:45] [INFO] rf-detr - Best regular checkpoint saved to /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/checkpoint_best_regular.pth (epoch 11, monitor=val/mAP_50_95, value=0.480845)\n"}
+,{"stream_name":"stdout","time":19724.522737057,"data":"[2026-12-25 23:52:45] [INFO] rf-detr - Best EMA mAP improved to 0.4776 (epoch 11)\n"}
+,{"stream_name":"stdout","time":21356.988819136,"data":"[2026-12-26 00:19:58] [INFO] rf-detr - Best EMA mAP improved to 0.4782 (epoch 12)\n"}
+,{"stream_name":"stderr","time":23008.70917338,"data":"Metric __rfdetr_effective_map__ improved by 0.001 \u003e= min_delta = 0.001. New best score: 0.479\n"}
+,{"stream_name":"stderr","time":23008.709232214,"data":"\n"}
+,{"stream_name":"stderr","time":23008.70923818,"data":"Metric __rfdetr_effective_map__ improved by 0.001 \u003e= min_delta = 0.001. New best score: 0.479\n"}
+,{"stream_name":"stdout","time":23008.927572058,"data":"[2026-12-26 00:47:30] [INFO] rf-detr - Best EMA mAP improved to 0.4788 (epoch 13)\n"}
+,{"stream_name":"stdout","time":27965.809835828,"data":"[2026-12-26 02:10:06] [INFO] rf-detr - Best regular checkpoint saved to /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/checkpoint_best_regular.pth (epoch 16, monitor=val/mAP_50_95, value=0.484624)\n"}
+,{"stream_name":"stdout","time":27966.027368644,"data":"[2026-12-26 02:10:07] [INFO] rf-detr - Best EMA mAP improved to 0.4792 (epoch 16)\n"}
+,{"stream_name":"stderr","time":29641.548605447,"data":"Metric __rfdetr_effective_map__ improved by 0.001 \u003e= min_delta = 0.001. New best score: 0.480\n"}
+,{"stream_name":"stderr","time":29641.548672,"data":"\n"}
+,{"stream_name":"stderr","time":29641.548676547,"data":"Metric __rfdetr_effective_map__ improved by 0.001 \u003e= min_delta = 0.001. New best score: 0.480\n"}
+,{"stream_name":"stdout","time":29641.765447218,"data":"[2026-12-26 02:38:02] [INFO] rf-detr - Best regular checkpoint saved to /tmp/pcb_work/runs/pku6_rfdetrl_morph_lora_rawrgb/checkpoint_best_regular.pth (epoch 17, monitor=val/mAP_50_95, value=0.490678)\n"}
+,{"stream_name":"stdout","time":29641.977573055,"data":"[2026-12-26 02:38:03] [INFO] rf-detr - Best EMA mAP improved to 0.4802 (epoch 17)\n"}
+,{"stream_name":"stderr","time":31271.394423943,"data":"Metric __rfdetr_effective_map__ improved by 0.004 \u003e= min_delta = 0.001. New best score: 0.484\n"}
+,{"stream_name":"stderr","time":31271.394472781,"data":"\n"}
+,{"stream_name":"stderr","time":31271.394477998,"data":"Metric __rfdetr_effective_map__ improved by 0.004 \u003e= min_delta = 0.001. New best score: 0.484\n"}
+,{"stream_name":"stdout","time":31271.609939335,"data":"[2026-12-26 03:05:12] [INFO] rf-detr - Best EMA mAP improved to 0.4840 (epoch 18)\n"}
+,{"stream_name":"stderr","time":34557.369899527,"data":"Metric __rfdetr_effective_map__ improved by 0.004 \u003e= min_delta = 0.001. New best score: 0.488\n"}
+,{"stream_name":"stderr","time":34557.369961671,"data":"\n"}
+,{"stream_name":"stderr","time":34557.369966266,"data":"Metric __rfdetr_effective_map__ improved by 0.004 \u003e= min_delta = 0.001. New best score: 0.488\n"}
+,{"stream_name":"stdout","time":34557.583639002,"data":"[2026-12-26 03:59:58] [INFO] rf-detr - Best EMA mAP improved to 0.4876 (epoch 20)\n"}
+,{"stream_name":"stderr","time":41113.227867295,"data":"`Trainer.fit` stopped: `max_epochs=25` reached.\n"}
+,{"stream_name":"stderr","time":41113.227920412,"data":"\n"}
+,{"stream_name":"stderr","time":41113.227926519,"data":"`Trainer.fit` stopped: `max_epochs=25` reached.\n"}
+,{"stream_name":"stdout","time":41116.178175184,"data":"[2026-12-26 05:49:17] [INFO] rf-detr - Best total checkpoint saved from regular (regular=0.4907, ema=0.4876)\n"}
+,{"stream_name":"stdout","time":41116.493977594,"data":"\n"}
+,{"stream_name":"stdout","time":41116.494023278,"data":"[OK] 訓練結束！耗時 683.8 分鐘 | 實際 Epochs: 25/25 | 觸發 Early Stop: False\n"}
+,{"stream_name":"stdout","time":41117.666011489,"data":"[OK] 訓練曲線已儲存：/tmp/pcb_work/saved_models/pku6_rfdetrl_morph_lora_rawrgb/training_curves.png\n"}
+,{"stream_name":"stderr","time":41117.7888845,"data":"/usr/local/lib/python3.13/dist-packages/pydantic/main.py:129: PretrainWeightsCompatibilityWarning: RFDETRLargeConfig was instantiated with pretrain_weights=None. The model will be initialised from scratch, which typically produces lower accuracy than fine-tuning from the published checkpoint ('rf-detr-large-2026.pth').\n"}
+,{"stream_name":"stderr","time":41117.788918805,"data":"  'validate_assignment': lambda model, name, val: model.__pydantic_validator__.validate_assignment(model, name, val),  # pyright: ignore[reportAssignmentType]\n"}
+,{"stream_name":"stderr","time":41117.788939694,"data":"/usr/local/lib/python3.13/dist-packages/pydantic/main.py:280: PretrainWeightsCompatibilityWarning: RFDETRLargeConfig was instantiated with pretrain_weights=None. The model will be initialised from scratch, which typically produces lower accuracy than fine-tuning from the published checkpoint ('rf-detr-large-2026.pth').\n"}
+,{"stream_name":"stderr","time":41117.788945045,"data":"  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)\n"}
+,{"stream_name":"stderr","time":41117.788948782,"data":"[2026-12-26 05:49:18] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":41117.788952626,"data":"\n"}
+,{"stream_name":"stderr","time":41117.788956131,"data":"/usr/local/lib/python3.13/dist-packages/pydantic/main.py:129: PretrainWeightsCompatibilityWarning: RFDETRLargeConfig was instantiated with pretrain_weights=None. The model will be initialised from scratch, which typically produces lower accuracy than fine-tuning from the published checkpoint ('rf-detr-large-2026.pth').\n"}
+,{"stream_name":"stderr","time":41117.788960299,"data":"  'validate_assignment': lambda model, name, val: model.__pydantic_validator__.validate_assignment(model, name, val),  # pyright: ignore[reportAssignmentType]\n"}
+,{"stream_name":"stderr","time":41117.788963983,"data":"/usr/local/lib/python3.13/dist-packages/pydantic/main.py:280: PretrainWeightsCompatibilityWarning: RFDETRLargeConfig was instantiated with pretrain_weights=None. The model will be initialised from scratch, which typically produces lower accuracy than fine-tuning from the published checkpoint ('rf-detr-large-2026.pth').\n"}
+,{"stream_name":"stderr","time":41117.788968103,"data":"  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)\n"}
+,{"stream_name":"stderr","time":41117.78897401,"data":"[2026-12-26 05:49:18] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":41117.790088387,"data":"[2026-12-26 05:49:18] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":41117.790108951,"data":"\n"}
+,{"stream_name":"stderr","time":41117.790113068,"data":"[2026-12-26 05:49:18] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":41118.602506151,"data":"[2026-12-26 05:49:19] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":41118.602538732,"data":"\n"}
+,{"stream_name":"stderr","time":41118.602574266,"data":"[2026-12-26 05:49:19] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":41118.603316125,"data":"[2026-12-26 05:49:19] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":41118.603331613,"data":"\n"}
+,{"stream_name":"stderr","time":41118.603354991,"data":"[2026-12-26 05:49:19] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stdout","time":41119.278823548,"data":"[OK] Raw 與 Merged 6 類權重匯出且 strict=True 回讀驗證通過：pku6_rfdetrl_morph_lora_rawrgb_best_merged.pth\n"}
+,{"stream_name":"stdout","time":41119.278849268,"data":"[BACKUP] 已安全備份至輸出目錄：/kaggle/working/outputs/pku6_rfdetrl_morph_lora_rawrgb/pku6_rfdetrl_morph_lora_rawrgb_best_raw.pth\n"}
+,{"stream_name":"stdout","time":41119.278854905,"data":"[BACKUP] 已安全備份至輸出目錄：/kaggle/working/outputs/pku6_rfdetrl_morph_lora_rawrgb/pku6_rfdetrl_morph_lora_rawrgb_best_merged.pth\n"}
+,{"stream_name":"stdout","time":41119.278859076,"data":"[BACKUP] 已安全備份至輸出目錄：/kaggle/working/outputs/pku6_rfdetrl_morph_lora_rawrgb/model_metadata.json\n"}
+,{"stream_name":"stdout","time":41119.278862902,"data":"[BACKUP] 已安全備份至輸出目錄：/kaggle/working/outputs/pku6_rfdetrl_morph_lora_rawrgb/training_curves.png\n"}
+,{"stream_name":"stdout","time":41119.278866391,"data":"[BACKUP] 已安全備份至輸出目錄：/kaggle/working/outputs/pku6_rfdetrl_morph_lora_rawrgb/metrics.csv\n"}
+,{"stream_name":"stdout","time":41119.27888822,"data":"[OK] 訓練與權重備份完成： {'raw_weights': PosixPath('/tmp/pcb_work/saved_models/pku6_rfdetrl_morph_lora_rawrgb/pku6_rfdetrl_morph_lora_rawrgb_best_raw.pth'), 'merged_weights': PosixPath('/tmp/pcb_work/saved_models/pku6_rfdetrl_morph_lora_rawrgb/pku6_rfdetrl_morph_lora_rawrgb_best_merged.pth'), 'metadata_path': PosixPath('/tmp/pcb_work/saved_models/pku6_rfdetrl_morph_lora_rawrgb/model_metadata.json'), 'metrics_summary': {'ran_epochs': 25, 'max_epochs': 25, 'early_stopped': False, 'train_elapsed_min': 683.82, 'best_epoch': -1, 'source_checkpoint': 'checkpoint_best_total.pth'}}\n"}
+,{"stream_name":"stderr","time":41120.006004057,"data":"[2026-12-26 05:49:21] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":41120.006038118,"data":"\n"}
+,{"stream_name":"stderr","time":41120.006043815,"data":"[2026-12-26 05:49:21] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":41120.006882209,"data":"[2026-12-26 05:49:21] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stderr","time":41120.006901914,"data":"\n"}
+,{"stream_name":"stderr","time":41120.006906119,"data":"[2026-12-26 05:49:21] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n"}
+,{"stream_name":"stdout","time":41120.742426009,"data":"=== [pku6_rfdetrl_morph_lora_rawrgb_val] 原圖層級評測啟動 | model=pku6_rfdetrl_morph_lora_rawrgb | preprocess=raw_rgb | 120 張原圖 | tile=640 (overlap=0.25, merge=ios_nms) ===\n"}
+,{"stream_name":"stderr","time":41121.33446894,"data":"[2026-12-26 05:49:22] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. For full GPU throughput (e.g. ~8x on T4 via FP16 Tensor Cores), call model.optimize_for_inference(dtype=torch.float16).\n"}
+,{"stream_name":"stderr","time":41121.334505857,"data":"\n"}
+,{"stream_name":"stderr","time":41121.334511723,"data":"[2026-12-26 05:49:22] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. For full GPU throughput (e.g. ~8x on T4 via FP16 Tensor Cores), call model.optimize_for_inference(dtype=torch.float16).\n"}
+,{"stream_name":"stdout","time":41214.138162776,"data":"  進度：20/120 張原圖（累計推論 600 塊切片）\n"}
+,{"stream_name":"stdout","time":41306.942240572,"data":"  進度：40/120 張原圖（累計推論 1200 塊切片）\n"}
+,{"stream_name":"stdout","time":41399.167332518,"data":"  進度：60/120 張原圖（累計推論 1800 塊切片）\n"}
+,{"stream_name":"stdout","time":41461.96844297,"data":"  進度：80/120 張原圖（累計推論 2300 塊切片）\n"}
+,{"stream_name":"stdout","time":41522.842890961,"data":"  進度：100/120 張原圖（累計推論 2800 塊切片）\n"}
+,{"stream_name":"stdout","time":41582.809721565,"data":"  進度：120/120 張原圖（累計推論 3300 塊切片）\n"}
+,{"stream_name":"stdout","time":41582.809768065,"data":"loading annotations into memory...\n"}
+,{"stream_name":"stdout","time":41582.809787363,"data":"Done (t=0.00s)\n"}
+,{"stream_name":"stdout","time":41582.809793157,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":41582.809797866,"data":"index created!\n"}
+,{"stream_name":"stdout","time":41582.809802855,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":41584.227321565,"data":"DONE (t=1.42s)\n"}
+,{"stream_name":"stdout","time":41584.227374263,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":41584.227380306,"data":"index created!\n"}
+,{"stream_name":"stdout","time":41584.227383803,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":41584.227386914,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":41586.682820431,"data":"DONE (t=2.32s).\n"}
+,{"stream_name":"stdout","time":41586.682860725,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":41587.042049632,"data":"DONE (t=0.36s).\n"}
+,{"stream_name":"stdout","time":41587.042076542,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.428\n"}
+,{"stream_name":"stdout","time":41587.042080588,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.882\n"}
+,{"stream_name":"stdout","time":41587.042084423,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.355\n"}
+,{"stream_name":"stdout","time":41587.042101879,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000\n"}
+,{"stream_name":"stdout","time":41587.042107571,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.420\n"}
+,{"stream_name":"stdout","time":41587.042112366,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.395\n"}
+,{"stream_name":"stdout","time":41587.042117388,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.101\n"}
+,{"stream_name":"stdout","time":41587.042122281,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.536\n"}
+,{"stream_name":"stdout","time":41587.042126724,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.536\n"}
+,{"stream_name":"stdout","time":41587.042130953,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000\n"}
+,{"stream_name":"stdout","time":41587.042135246,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.538\n"}
+,{"stream_name":"stdout","time":41587.042139628,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.425\n"}
+,{"stream_name":"stdout","time":41588.270843394,"data":"[BACKUP] 已將 8 個核心評測檔備份至：/kaggle/working/outputs/pku6_rfdetrl_morph_lora_rawrgb/eval_val\n"}
+,{"stream_name":"stdout","time":41588.270893292,"data":"[OK] 原圖評測完成（462.0s）| F1 Sweep最佳 conf=0.64 | Macro-F1=0.8442 (P=0.8191, R=0.9051) | AP50=0.88205 | AP50:95=0.42817\n"}
+,{"stream_name":"stdout","time":41588.270897419,"data":"\n"}
+,{"stream_name":"stdout","time":41588.27089967,"data":"[OK] 由 full_val 鎖定最佳門檻 best_conf = 0.64（不偷看 test）\n"}
+,{"stream_name":"stdout","time":41588.270902101,"data":"=== [pku6_rfdetrl_morph_lora_rawrgb_test] 原圖層級評測啟動 | model=pku6_rfdetrl_morph_lora_rawrgb | preprocess=raw_rgb | 120 張原圖 | tile=640 (overlap=0.25, merge=ios_nms) ===\n"}
+,{"stream_name":"stdout","time":41649.411587381,"data":"  進度：20/120 張原圖（累計推論 480 塊切片）\n"}
+,{"stream_name":"stdout","time":41709.657014635,"data":"  進度：40/120 張原圖（累計推論 960 塊切片）\n"}
+,{"stream_name":"stdout","time":41769.582398509,"data":"  進度：60/120 張原圖（累計推論 1440 塊切片）\n"}
+,{"stream_name":"stdout","time":41839.251423445,"data":"  進度：80/120 張原圖（累計推論 1940 塊切片）\n"}
+,{"stream_name":"stdout","time":41911.919578365,"data":"  進度：100/120 張原圖（累計推論 2440 塊切片）\n"}
+,{"stream_name":"stdout","time":41981.620486374,"data":"  進度：120/120 張原圖（累計推論 2940 塊切片）\n"}
+,{"stream_name":"stdout","time":41981.620520462,"data":"loading annotations into memory...\n"}
+,{"stream_name":"stdout","time":41981.620526942,"data":"Done (t=0.01s)\n"}
+,{"stream_name":"stdout","time":41981.620531545,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":41981.620536364,"data":"index created!\n"}
+,{"stream_name":"stdout","time":41981.620540536,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":41982.967648191,"data":"DONE (t=1.36s)\n"}
+,{"stream_name":"stdout","time":41982.967707437,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":41982.96771482,"data":"index created!\n"}
+,{"stream_name":"stdout","time":41982.967719841,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":41982.967725156,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":41985.406880619,"data":"DONE (t=2.31s).\n"}
+,{"stream_name":"stdout","time":41985.406914113,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":41985.812099121,"data":"DONE (t=0.40s).\n"}
+,{"stream_name":"stdout","time":41985.812126185,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.457\n"}
+,{"stream_name":"stdout","time":41985.81213215,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.888\n"}
+,{"stream_name":"stdout","time":41985.812136645,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.406\n"}
+,{"stream_name":"stdout","time":41985.812141555,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000\n"}
+,{"stream_name":"stdout","time":41985.812146747,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.450\n"}
+,{"stream_name":"stdout","time":41985.812151198,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.268\n"}
+,{"stream_name":"stdout","time":41985.81215517,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.105\n"}
+,{"stream_name":"stdout","time":41985.812159615,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.573\n"}
+,{"stream_name":"stdout","time":41985.812164749,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.573\n"}
+,{"stream_name":"stdout","time":41985.812169366,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = -1.000\n"}
+,{"stream_name":"stdout","time":41985.812186276,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.574\n"}
+,{"stream_name":"stdout","time":41985.812189894,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.285\n"}
+,{"stream_name":"stdout","time":41986.82014933,"data":"[BACKUP] 已將 8 個核心評測檔備份至：/kaggle/working/outputs/pku6_rfdetrl_morph_lora_rawrgb/eval_test\n"}
+,{"stream_name":"stdout","time":41986.820187261,"data":"[OK] 原圖評測完成（393.3s）| 固定門檻(val鎖定) conf=0.64 | Macro-F1=0.8878 (P=0.8615, R=0.9368) | AP50=0.88774 | AP50:95=0.45713\n"}
+,{"stream_name":"stdout","time":41986.857609029,"data":"  [OK] pku6_rfdetrl_morph_lora_rawrgb_best_raw.pth (129.86 MB)\n"}
+,{"stream_name":"stdout","time":41986.857630044,"data":"  [OK] pku6_rfdetrl_morph_lora_rawrgb_best_merged.pth (128.02 MB)\n"}
+,{"stream_name":"stdout","time":41986.857635386,"data":"  [OK] model_metadata.json (0.00 MB)\n"}
+,{"stream_name":"stdout","time":41986.857639519,"data":"  [OK] metrics.csv (0.04 MB)\n"}
+,{"stream_name":"stdout","time":41986.857643353,"data":"  [OK] eval_val/best_conf.json (0.00 MB)\n"}
+,{"stream_name":"stdout","time":41986.857647583,"data":"  [OK] eval_val/eval_results.json (0.00 MB)\n"}
+,{"stream_name":"stdout","time":41986.85765091,"data":"  [OK] eval_val/predictions_sweep.json (0.93 MB)\n"}
+,{"stream_name":"stdout","time":41986.857654145,"data":"  [OK] eval_test/best_conf.json (0.00 MB)\n"}
+,{"stream_name":"stdout","time":41986.85765744,"data":"  [OK] eval_test/eval_results.json (0.00 MB)\n"}
+,{"stream_name":"stdout","time":41986.857660668,"data":"  [OK] eval_test/predictions_sweep.json (0.81 MB)\n"}
+,{"stream_name":"stdout","time":41986.857663959,"data":"  [OK] eval_test/threshold_sweep.csv (0.01 MB)\n"}
+,{"stream_name":"stdout","time":41986.857667148,"data":"  [OK] eval_test/confusion_matrix_counts.csv (0.00 MB)\n"}
+,{"stream_name":"stdout","time":41986.857670756,"data":"\n"}
+,{"stream_name":"stdout","time":41986.857675685,"data":"[ALL DONE] 完整 6 類微調（消融組 B：無前處理原圖）全部完成並安全存檔至：/kaggle/working/outputs/pku6_rfdetrl_morph_lora_rawrgb\n"}
+,{"stream_name":"stderr","time":41992.842135226,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":41992.842162534,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":41992.97804347,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":41992.978066422,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":41993.70800627,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":41993.84122532,"data":"[NbConvertApp] Writing 381499 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":41996.312869025,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":41996.874272116,"data":"[NbConvertApp] Writing 631046 bytes to __results__.html\n"}
+]

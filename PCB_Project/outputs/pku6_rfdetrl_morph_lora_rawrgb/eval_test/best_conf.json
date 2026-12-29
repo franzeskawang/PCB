@@ -1,0 +1,37 @@
+{
+  "experiment_name": "pku6_rfdetrl_morph_lora_rawrgb_test",
+  "model_name": "pku6_rfdetrl_morph_lora_rawrgb",
+  "preprocess_name": "raw_rgb",
+  "best_conf": 0.64,
+  "conf_source": "fixed_from_val",
+  "sweep_best_conf_on_this_split": 0.64,
+  "matching": "two_stage_eval500",
+  "eval_scope": "full_image_after_tiling_merge",
+  "eval_resolution": 704,
+  "iou_thresh": 0.5,
+  "sweep_range": [
+    0.05,
+    0.95,
+    0.01
+  ],
+  "tile_config": {
+    "enabled": true,
+    "tile_size": 640,
+    "overlap": 0.25,
+    "min_box_area": 16.0,
+    "min_visibility": 0.35,
+    "bg_tile_ratio": 0.15,
+    "merge_strategy": "ios_nms",
+    "merge_iou_thresh": 0.5,
+    "merge_ios_thresh": 0.7
+  },
+  "macro_f1": 0.887778,
+  "macro_precision": 0.861459,
+  "macro_recall": 0.936782,
+  "micro_f1": 0.8659,
+  "micro_precision": 0.804843,
+  "micro_recall": 0.936982,
+  "total_tp": 565,
+  "total_pred": 702,
+  "total_gt": 603
+}

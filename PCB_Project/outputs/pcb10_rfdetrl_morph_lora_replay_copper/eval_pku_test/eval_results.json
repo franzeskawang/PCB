@@ -1,0 +1,217 @@
+{
+  "experiment_name": "pcb10_rfdetrl_morph_lora_replay_copper_pku_test",
+  "preprocess_name": "otsu_copper",
+  "model_info": {
+    "model_name": "pcb10_rfdetrl_morph_lora_replay_copper",
+    "architecture": "RFDETRLarge + MorphFeatureFusionAdapter (5ch) + LoRA (merged, 10-class replay)",
+    "weights_file": "pcb10_rfdetrl_morph_lora_replay_copper_best_merged.pth",
+    "morph_config": {
+      "hidden_channels": 16,
+      "orig_ref_size": 226,
+      "orig_morph_radius": 1
+    },
+    "class_names": [
+      "SH",
+      "SP",
+      "SC",
+      "OP",
+      "MB",
+      "HB",
+      "CS",
+      "CFO",
+      "BMFO",
+      "MH"
+    ],
+    "num_classes": 10,
+    "eval_resolution": 704,
+    "eval_view": "exam_a_pku_6cls",
+    "projected_class_names": [
+      "MH",
+      "MB",
+      "OC",
+      "SH",
+      "SP",
+      "SC"
+    ],
+    "projected_num_classes": 6
+  },
+  "tile_config": {
+    "enabled": true,
+    "tile_size": 640,
+    "overlap": 0.25,
+    "min_box_area": 16.0,
+    "min_visibility": 0.35,
+    "bg_tile_ratio": 0.15,
+    "merge_strategy": "ios_nms",
+    "merge_iou_thresh": 0.5,
+    "merge_ios_thresh": 0.7
+  },
+  "num_full_images": 120,
+  "total_tiles_inferred": 2940,
+  "elapsed_sec": 467.71,
+  "coco_metrics": {
+    "AP_50_95": 0.49933,
+    "AP_50": 0.92804,
+    "AP_75": 0.47968,
+    "AP_small": -1.0,
+    "AP_medium": 0.4926,
+    "AP_large": 0.3649,
+    "AR_max1": 0.1179,
+    "AR_max10": 0.58747,
+    "AR_max100": 0.58747,
+    "AR_small": -1.0,
+    "AR_medium": 0.58725,
+    "AR_large": 0.37727,
+    "per_class_AP_50_95": {
+      "MH": 0.5745,
+      "MB": 0.5293,
+      "OC": 0.5479,
+      "SH": 0.3709,
+      "SP": 0.4786,
+      "SC": 0.4948
+    },
+    "per_class_AP_50": {
+      "MH": 0.9485,
+      "MB": 0.9693,
+      "OC": 0.973,
+      "SH": 0.8132,
+      "SP": 0.9477,
+      "SC": 0.9166
+    }
+  },
+  "active_conf_summary": {
+    "experiment_name": "pcb10_rfdetrl_morph_lora_replay_copper_pku_test",
+    "model_name": "pcb10_rfdetrl_morph_lora_replay_copper__exam_a_pku_6cls",
+    "preprocess_name": "otsu_copper",
+    "best_conf": 0.72,
+    "conf_source": "fixed_from_val",
+    "sweep_best_conf_on_this_split": 0.75,
+    "matching": "two_stage_eval500",
+    "eval_scope": "full_image_after_tiling_merge",
+    "eval_resolution": 704,
+    "iou_thresh": 0.5,
+    "sweep_range": [
+      0.05,
+      0.95,
+      0.01
+    ],
+    "tile_config": {
+      "enabled": true,
+      "tile_size": 640,
+      "overlap": 0.25,
+      "min_box_area": 16.0,
+      "min_visibility": 0.35,
+      "bg_tile_ratio": 0.15,
+      "merge_strategy": "ios_nms",
+      "merge_iou_thresh": 0.5,
+      "merge_ios_thresh": 0.7
+    },
+    "macro_f1": 0.890086,
+    "macro_precision": 0.890673,
+    "macro_recall": 0.89876,
+    "micro_f1": 0.886345,
+    "micro_precision": 0.874194,
+    "micro_recall": 0.898839,
+    "total_tp": 542,
+    "total_pred": 620,
+    "total_gt": 603
+  },
+  "per_class_metrics": [
+    {
+      "Class": "MH",
+      "GT總數": 102,
+      "Pred總數": 143,
+      "TP(正確)": 95,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 7,
+      "背景多檢(FP_BG)": 48,
+      "Precision": 0.6643,
+      "Recall": 0.9314,
+      "F1": 0.7755
+    },
+    {
+      "Class": "MB",
+      "GT總數": 100,
+      "Pred總數": 99,
+      "TP(正確)": 96,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 4,
+      "背景多檢(FP_BG)": 3,
+      "Precision": 0.9697,
+      "Recall": 0.96,
+      "F1": 0.9648
+    },
+    {
+      "Class": "OC",
+      "GT總數": 100,
+      "Pred總數": 98,
+      "TP(正確)": 93,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 7,
+      "背景多檢(FP_BG)": 5,
+      "Precision": 0.949,
+      "Recall": 0.93,
+      "F1": 0.9394
+    },
+    {
+      "Class": "SH",
+      "GT總數": 100,
+      "Pred總數": 88,
+      "TP(正確)": 76,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 24,
+      "背景多檢(FP_BG)": 12,
+      "Precision": 0.8636,
+      "Recall": 0.76,
+      "F1": 0.8085
+    },
+    {
+      "Class": "SP",
+      "GT總數": 101,
+      "Pred總數": 92,
+      "TP(正確)": 89,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 12,
+      "背景多檢(FP_BG)": 3,
+      "Precision": 0.9674,
+      "Recall": 0.8812,
+      "F1": 0.9223
+    },
+    {
+      "Class": "SC",
+      "GT總數": 100,
+      "Pred總數": 100,
+      "TP(正確)": 93,
+      "類別誤判(Miscls)": 0,
+      "漏檢(FN_BG)": 7,
+      "背景多檢(FP_BG)": 7,
+      "Precision": 0.93,
+      "Recall": 0.93,
+      "F1": 0.93
+    }
+  ],
+  "extra_model_stats": {
+    "eval_view": "exam_a_pku_6cls",
+    "projected_class_names": [
+      "MH",
+      "MB",
+      "OC",
+      "SH",
+      "SP",
+      "SC"
+    ],
+    "out_of_scope_tile_filtered_counts": {
+      "HB": 2028,
+      "CFO": 39771,
+      "CS": 15028,
+      "BMFO": 6335
+    },
+    "out_of_scope_tile_filtered_total": 63162,
+    "out_of_scope_tile_max_scores": {
+      "BMFO": 0.33391,
+      "CFO": 0.29586,
+      "CS": 0.04347,
+      "HB": 0.74542
+    }
+  }
+}

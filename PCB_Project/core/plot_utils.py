@@ -11,7 +11,7 @@
 
 【相依關係】
 - 上游依賴：標準庫 + 選用 `matplotlib` / `PIL`。
-- 下游被誰呼叫：`core/evaluator.py`、`models/rfdetr_6cls_finetune/train.py`（及留存之 `models/rfdetr_5cls_finetune/train.py`）、預覽腳本與各平台 `.ipynb`。
+- Used by the shared evaluator, active 6-class model, preview scripts and notebooks.
 ======================================================================
 """
 

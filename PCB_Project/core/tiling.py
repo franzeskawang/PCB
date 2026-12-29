@@ -5,7 +5,7 @@
 本模組是全專案**唯一**負責高清大圖切片（Tiling）與跨區塊預測合併（Stitching / Merge）的
 真相來源，同時服務兩端，確保離線訓練與線上推論的像素比例尺、視窗滑動規則與座標系統 100% 對齊：
 
-1. 離線資料準備端（供 `scripts/prepare_dataset_6cls.py`、`prepare_dataset_5cls.py`、`prepare_dataset.py` 呼叫）：
+1. Offline dataset preparation utilities use these shared tiling functions.
    - `compute_tile_grid(image_w, image_h, tile_size, overlap)`：
      計算覆蓋整張高清大圖的滑動視窗清單，右／下邊界採往回貼齊策略（維持固定 `tile_size`，不補黑邊）。
    - `project_gt_boxes_to_tile(gt_boxes_xyxy, window, min_box_area, min_visibility)`：
@@ -19,7 +19,7 @@
 
 【相依關係】
 - 上游依賴：`core/constants.py` + 標準庫 + `PIL.Image`（**完全免 PyTorch**，本機與雲端皆可直接執行）。
-- 下游被誰呼叫：`scripts/prepare_dataset_6cls.py`（及 `prepare_dataset_5cls.py` / `prepare_dataset.py`）、`core/evaluator.py`、以及後續推論入口 `pcb_infer.py`。
+- Called by the active dataset preparation scripts and `core/evaluator.py`.
 ======================================================================
 """
 

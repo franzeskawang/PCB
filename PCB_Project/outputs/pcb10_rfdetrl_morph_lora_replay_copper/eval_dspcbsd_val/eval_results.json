@@ -1,0 +1,259 @@
+{
+  "experiment_name": "pcb10_rfdetrl_morph_lora_replay_copper_dspcbsd_val",
+  "preprocess_name": "raw_rgb_no_tile",
+  "model_info": {
+    "model_name": "pcb10_rfdetrl_morph_lora_replay_copper",
+    "architecture": "RFDETRLarge + MorphFeatureFusionAdapter (5ch) + LoRA (merged, 10-class replay)",
+    "weights_file": "pcb10_rfdetrl_morph_lora_replay_copper_best_merged.pth",
+    "morph_config": {
+      "hidden_channels": 16,
+      "orig_ref_size": 226,
+      "orig_morph_radius": 1
+    },
+    "class_names": [
+      "SH",
+      "SP",
+      "SC",
+      "OP",
+      "MB",
+      "HB",
+      "CS",
+      "CFO",
+      "BMFO",
+      "MH"
+    ],
+    "num_classes": 10,
+    "eval_resolution": 704,
+    "eval_view": "exam_b_dspcbsd_9cls",
+    "projected_class_names": [
+      "SH",
+      "SP",
+      "SC",
+      "OP",
+      "MB",
+      "HB",
+      "CS",
+      "CFO",
+      "BMFO"
+    ],
+    "projected_num_classes": 9
+  },
+  "tile_config": {
+    "enabled": false,
+    "tile_size": 640,
+    "overlap": 0.25,
+    "min_box_area": 16.0,
+    "min_visibility": 0.35,
+    "bg_tile_ratio": 0.15,
+    "merge_strategy": "ios_nms",
+    "merge_iou_thresh": 0.5,
+    "merge_ios_thresh": 0.7
+  },
+  "num_full_images": 2051,
+  "total_tiles_inferred": 2051,
+  "elapsed_sec": 139.66,
+  "coco_metrics": {
+    "AP_50_95": 0.53618,
+    "AP_50": 0.86219,
+    "AP_75": 0.56793,
+    "AP_small": 0.44197,
+    "AP_medium": 0.58664,
+    "AP_large": 0.76388,
+    "AR_max1": 0.43386,
+    "AR_max10": 0.65517,
+    "AR_max100": 0.67388,
+    "AR_small": 0.60889,
+    "AR_medium": 0.76464,
+    "AR_large": 0.86981,
+    "per_class_AP_50_95": {
+      "SH": 0.5958,
+      "SP": 0.3949,
+      "SC": 0.5384,
+      "OP": 0.566,
+      "MB": 0.4081,
+      "HB": 0.8365,
+      "CS": 0.5134,
+      "CFO": 0.4767,
+      "BMFO": 0.4959
+    },
+    "per_class_AP_50": {
+      "SH": 0.9316,
+      "SP": 0.8418,
+      "SC": 0.8295,
+      "OP": 0.9142,
+      "MB": 0.8204,
+      "HB": 0.9758,
+      "CS": 0.7785,
+      "CFO": 0.7692,
+      "BMFO": 0.8987
+    }
+  },
+  "active_conf_summary": {
+    "experiment_name": "pcb10_rfdetrl_morph_lora_replay_copper_dspcbsd_val",
+    "model_name": "pcb10_rfdetrl_morph_lora_replay_copper__exam_b_dspcbsd_9cls",
+    "preprocess_name": "raw_rgb_no_tile",
+    "best_conf": 0.44,
+    "conf_source": "max_macro_f1_sweep",
+    "sweep_best_conf_on_this_split": 0.44,
+    "matching": "two_stage_eval500",
+    "eval_scope": "full_image_after_tiling_merge",
+    "eval_resolution": 704,
+    "iou_thresh": 0.5,
+    "sweep_range": [
+      0.05,
+      0.95,
+      0.01
+    ],
+    "tile_config": {
+      "enabled": false,
+      "tile_size": 640,
+      "overlap": 0.25,
+      "min_box_area": 16.0,
+      "min_visibility": 0.35,
+      "bg_tile_ratio": 0.15,
+      "merge_strategy": "ios_nms",
+      "merge_iou_thresh": 0.5,
+      "merge_ios_thresh": 0.7
+    },
+    "macro_f1": 0.818845,
+    "macro_precision": 0.830449,
+    "macro_recall": 0.80826,
+    "micro_f1": 0.818974,
+    "micro_precision": 0.834772,
+    "micro_recall": 0.803763,
+    "total_tp": 3289,
+    "total_pred": 3940,
+    "total_gt": 4092
+  },
+  "per_class_metrics": [
+    {
+      "Class": "SH",
+      "GT總數": 169,
+      "Pred總數": 167,
+      "TP(正確)": 143,
+      "類別誤判(Miscls)": 5,
+      "漏檢(FN_BG)": 21,
+      "背景多檢(FP_BG)": 16,
+      "Precision": 0.8563,
+      "Recall": 0.8462,
+      "F1": 0.8512
+    },
+    {
+      "Class": "SP",
+      "GT總數": 929,
+      "Pred總數": 864,
+      "TP(正確)": 724,
+      "類別誤判(Miscls)": 13,
+      "漏檢(FN_BG)": 192,
+      "背景多檢(FP_BG)": 122,
+      "Precision": 0.838,
+      "Recall": 0.7793,
+      "F1": 0.8076
+    },
+    {
+      "Class": "SC",
+      "GT總數": 285,
+      "Pred總數": 278,
+      "TP(正確)": 224,
+      "類別誤判(Miscls)": 22,
+      "漏檢(FN_BG)": 39,
+      "背景多檢(FP_BG)": 37,
+      "Precision": 0.8058,
+      "Recall": 0.786,
+      "F1": 0.7957
+    },
+    {
+      "Class": "OP",
+      "GT總數": 338,
+      "Pred總數": 352,
+      "TP(正確)": 294,
+      "類別誤判(Miscls)": 9,
+      "漏檢(FN_BG)": 35,
+      "背景多檢(FP_BG)": 32,
+      "Precision": 0.8352,
+      "Recall": 0.8698,
+      "F1": 0.8522
+    },
+    {
+      "Class": "MB",
+      "GT總數": 546,
+      "Pred總數": 495,
+      "TP(正確)": 410,
+      "類別誤判(Miscls)": 36,
+      "漏檢(FN_BG)": 100,
+      "背景多檢(FP_BG)": 69,
+      "Precision": 0.8283,
+      "Recall": 0.7509,
+      "F1": 0.7877
+    },
+    {
+      "Class": "HB",
+      "GT總數": 608,
+      "Pred總數": 597,
+      "TP(正確)": 563,
+      "類別誤判(Miscls)": 1,
+      "漏檢(FN_BG)": 44,
+      "背景多檢(FP_BG)": 31,
+      "Precision": 0.943,
+      "Recall": 0.926,
+      "F1": 0.9344
+    },
+    {
+      "Class": "CS",
+      "GT總數": 448,
+      "Pred總數": 444,
+      "TP(正確)": 327,
+      "類別誤判(Miscls)": 3,
+      "漏檢(FN_BG)": 118,
+      "背景多檢(FP_BG)": 112,
+      "Precision": 0.7365,
+      "Recall": 0.7299,
+      "F1": 0.7332
+    },
+    {
+      "Class": "CFO",
+      "GT總數": 423,
+      "Pred總數": 393,
+      "TP(正確)": 303,
+      "類別誤判(Miscls)": 21,
+      "漏檢(FN_BG)": 99,
+      "背景多檢(FP_BG)": 71,
+      "Precision": 0.771,
+      "Recall": 0.7163,
+      "F1": 0.7426
+    },
+    {
+      "Class": "BMFO",
+      "GT總數": 346,
+      "Pred總數": 350,
+      "TP(正確)": 301,
+      "類別誤判(Miscls)": 10,
+      "漏檢(FN_BG)": 35,
+      "背景多檢(FP_BG)": 41,
+      "Precision": 0.86,
+      "Recall": 0.8699,
+      "F1": 0.8649
+    }
+  ],
+  "extra_model_stats": {
+    "eval_view": "exam_b_dspcbsd_9cls",
+    "projected_class_names": [
+      "SH",
+      "SP",
+      "SC",
+      "OP",
+      "MB",
+      "HB",
+      "CS",
+      "CFO",
+      "BMFO"
+    ],
+    "out_of_scope_tile_filtered_counts": {
+      "MH": 332704
+    },
+    "out_of_scope_tile_filtered_total": 332704,
+    "out_of_scope_tile_max_scores": {
+      "MH": 0.54929
+    }
+  }
+}

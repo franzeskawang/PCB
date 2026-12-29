@@ -16,8 +16,8 @@
 - 上游依賴：`core/constants.py`、`core/tiling.py`、`core/preflight.py`、`core/plot_utils.py`、
   `models/rfdetr_6cls_finetune/constants.py`、`models/rfdetr_6cls_finetune/model.py`、`rfdetr[train,lora]==1.8.3`、`peft`、`pytorch_lightning`。
 - 下游被誰呼叫：
-  * `PCB_完整6類_微調_銅色化前處理.ipynb`（傳入 `tiles_coco_copper`）
-  * `PCB_完整6類_微調_無前處理原圖.ipynb`（傳入 `tiles_coco_raw`）
+  * `PCB_6cls_copper.ipynb` supplies `tiles_coco_copper`.
+  * `PCB_6cls_rgb.ipynb` supplies `tiles_coco_raw`.
 ======================================================================
 """
 

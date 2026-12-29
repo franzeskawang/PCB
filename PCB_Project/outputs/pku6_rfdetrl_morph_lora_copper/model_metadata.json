@@ -1,0 +1,110 @@
+{
+  "saved_at": "2026-12-27T08:00:01",
+  "experiment_name": "pku6_rfdetrl_morph_lora_copper",
+  "preprocess_name": "otsu_copper",
+  "base_weights_used": "pcb_morph_lora_best_merged.pth",
+  "warm_start_report": {
+    "exact_loaded_base_keys": 482,
+    "partial_warm_start_head_keys": [
+      "transformer.enc_out_class_embed.0.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.0.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.1.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.1.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.2.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.2.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.3.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.3.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.4.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.4.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.5.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.5.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.6.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.6.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.7.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.7.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.8.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.8.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.9.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.9.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.10.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.10.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.11.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.11.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.12.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "transformer.enc_out_class_embed.12.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)",
+      "class_embed.weight: (10, 256) -> (7, 256) (5 shared + bg, MH=default_init)",
+      "class_embed.bias: (10,) -> (7,) (5 shared + bg, MH=default_init)"
+    ],
+    "dst_to_src_class_mapping": {
+      "1:MB": 4,
+      "2:OC": 3,
+      "3:SH": 0,
+      "4:SP": 1,
+      "5:SC": 2
+    },
+    "default_init_new_classes": [
+      "0:MH"
+    ],
+    "inherited_morph_adapter_keys": 5,
+    "morph_adapter_init_mode": "inherited_from_9cls_exp"
+  },
+  "architecture": "RFDETRLarge + MorphFeatureFusionAdapter (5ch) + Backbone DoRA/LoRA",
+  "class_names": [
+    "MH",
+    "MB",
+    "OC",
+    "SH",
+    "SP",
+    "SC"
+  ],
+  "num_classes": 6,
+  "train_resolution": 640,
+  "eval_resolution": 704,
+  "morph_config": {
+    "hidden_channels": 16,
+    "orig_ref_size": 226,
+    "orig_morph_radius": 1
+  },
+  "tile_config": {
+    "enabled": true,
+    "tile_size": 640,
+    "overlap": 0.25,
+    "min_box_area": 16.0,
+    "min_visibility": 0.35,
+    "bg_tile_ratio": 0.15,
+    "merge_strategy": "ios_nms",
+    "merge_iou_thresh": 0.5,
+    "merge_ios_thresh": 0.7
+  },
+  "hyperparams": {
+    "epochs": 25,
+    "batch_size": 2,
+    "grad_accum_steps": 4,
+    "devices": 2,
+    "strategy": "ddp",
+    "num_workers": 2,
+    "effective_batch_size": 16,
+    "lr": 5e-05,
+    "lr_encoder": 0.0001,
+    "warmup_epochs": 1.0,
+    "weight_decay": 0.0001,
+    "multi_scale": true,
+    "expanded_scales": true,
+    "early_stopping_patience": 5,
+    "early_stopping_min_delta": 0.001,
+    "seed": 42
+  },
+  "metrics_summary": {
+    "ran_epochs": 20,
+    "max_epochs": 25,
+    "early_stopped": true,
+    "train_elapsed_min": 293.31,
+    "best_epoch": -1,
+    "source_checkpoint": "checkpoint_best_total.pth",
+    "resumed_from_ckpt": null
+  },
+  "files": {
+    "raw_lora": "pku6_rfdetrl_morph_lora_copper_best_raw.pth",
+    "merged": "pku6_rfdetrl_morph_lora_copper_best_merged.pth"
+  }
+}

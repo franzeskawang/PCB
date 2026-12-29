@@ -1,0 +1,10 @@
+{
+  "updated_at": "2026-12-27T01:28:08",
+  "fingerprint": {
+    "experiment_name": "pcb10_rfdetrl_morph_lora_replay_copper",
+    "num_classes": 10,
+    "preprocess_name": "pku_otsu_copper__dspcbsd_raw",
+    "train_resolution": 640,
+    "seed": 42
+  }
+}
