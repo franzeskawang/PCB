@@ -1,4 +1,4 @@
-"""統一 10 類多域回放微調專屬 Fail-Fast 急煞驗證器（`models/rfdetr_10cls_replay/preflight.py`）。
+"""統一 10 類多域回放微調專屬 Fail-Fast 急煞驗證器（`models/rfdetr_10cls_replay_copper/preflight.py`）。
 
 ======================================================================
 【檔案職責（零修改 `core/preflight.py`，完全遵守控制反轉擴充原則）】
@@ -8,7 +8,7 @@
    - 9 類起始權重檔存在且非空
    - 輸出目錄可寫入（含 Colab Drive 掛載檢查）
 2. 執行 10 類多域回放專屬資料完整度與防洩漏斷言（`check_10cls_replay_dataset_integrity`）：
-   - 核對 `split_manifest_10cls_replay.json` 統一 10 類順序與 PKU 6/2/2 母板編號零洩漏、零 `rotation`/`pcb_used`。
+   - 核對 `split_manifest_10cls_replay_copper.json` 統一 10 類順序與 PKU 6/2/2 母板編號零洩漏、零 `rotation`/`pcb_used`。
    - 核對 `train_mixed_coco/{train,valid}/`：10 類 categories `1..10`、每張圖必含合法 `domain ∈ {"pku", "dspcbsd"}`、
      train/valid `image_id` 全域零交集、PKU/DsPCBSD+ 雙域張數與框數吻合 manifest、PKU 切片母板零洩漏、
      且 `pku` 圖絕無 `{5..8}` 標註、`dspcbsd` 圖絕無 `{9}` 標註。
@@ -35,7 +35,7 @@ from core.constants import (
     SPLIT_6_2_2_VAL_BOARD_IDS,
 )
 from core.preflight import PreflightConfig, run_preflight_checks
-from models.rfdetr_10cls_replay.constants import (
+from models.rfdetr_10cls_replay_copper.constants import (
     DOMAIN_ALLOWED_GT_IDS,
     DOMAIN_DSPCBSD,
     DOMAIN_PKU,

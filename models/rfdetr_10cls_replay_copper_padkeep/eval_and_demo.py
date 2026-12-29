@@ -5,16 +5,16 @@
 1. **考場 A：PKU 高清大圖 6 類考場（`run_exam_a_pku_6cls`）**：
    - 使用 `RFDETR10ClsEvalView.for_exam_a_pku_6cls(detector)` 零額外顯存投影至 PKU 6 類
      `["MH", "MB", "OC", "SH", "SP", "SC"]`，直接呼叫原版 `core/evaluator.py`：
-     * `pku_full_val`（120 張，母板 `08, 11`）→ 整張原圖 Otsu 銅色化 → 切片推論合併 → F1 Sweep 鎖定 `best_conf_pku`。
+     * `pku_full_val`（120 張，母板 `08, 11`）→ 整張原圖 Otsu 銅色化（保留焊盤色） → 切片推論合併 → F1 Sweep 鎖定 `best_conf_pku`。
      * `pku_full_test`（120 張，母板 `07, 12`）→ 套用 `fixed_conf=best_conf_pku` 輸出 6 類 COCO mAP、Macro/Micro P/R/F1 與混淆矩陣。
 2. **考場 B：DsPCBSD+ 9 類防遺忘考場（`run_exam_b_dspcbsd_9cls`）**：
    - 使用 `RFDETR10ClsEvalView.for_exam_b_dspcbsd_9cls(detector)` 投影至原 9 類 `SH..BMFO`，
      以 `TileConfig(enabled=False)`（不切片）與 `image_preprocess_fn=None`（不銅色化）直接呼叫原版 `core/evaluator.py`
      評估全部 2,051 張 `dspcbsd_full_val`，並獨立彙整 `HB, CS, CFO, BMFO` 四個獨有類防遺忘報表。
 3. **完整 10 類 Demo 展示與外部 4 類去重觸發觀察（`run_10cls_demo_and_external4_analysis`）**：
-   - 使用原生 10 類 `RFDETR10ClsMorphDetector` 對 `pku_full_test`（120 張）執行整張原圖 Otsu 銅色化 →
+   - 使用原生 10 類 `RFDETR10ClsMorphDetector` 對 `pku_full_test`（120 張）執行整張原圖 Otsu 銅色化（保留焊盤色） →
      切片推論 → IoS-NMS 跨區塊合併去重，產出：
-     * `demo_outputs/pku_test_10cls_predictions.json`（合併去重後之完整 10 類原圖預測）
+     * `demo_outputs/pku_test_10cls_predictions_copper_padkeep.json`（合併去重後之完整 10 類原圖預測）
      * `demo_outputs/external_4cls_triggers.json`（`HB/CS/CFO/BMFO` 於 PKU 120 張測試圖之多門檻觸發次數、覆蓋圖數、信心度分位數與逐圖清單，絕不混入 6 類誤報扣分）
      * `demo_outputs/gallery/*.png`（涵蓋全部 PKU 6 類之高解析度 10 類標註展示圖，含 10 類獨立配色與繁體中文圖例）
      * `demo_outputs/external_4cls_cases/*.png`（PKU 上觸發外部 4 類之案例高解析度標註圖，供人工檢閱與簡報呈現）
@@ -34,7 +34,7 @@ from typing import Any
 from PIL import Image, ImageDraw
 
 from core.constants import DEFECT_CATALOG, DEFECT_COLOR_MAP
-from core.copperize import recolor_copper_pil
+from core.copperize_padkeep import recolor_copper_padkeep_pil
 from core.evaluator import EvalRunConfig, run_full_image_evaluation
 from core.plot_utils import load_pil_font
 from core.tiling import (
@@ -43,12 +43,12 @@ from core.tiling import (
     slice_pil_image_for_inference,
 )
 from models.base import BaseTileDetector, validate_tile_predictions
-from models.rfdetr_10cls_replay.constants import (
+from models.rfdetr_10cls_replay_copper.constants import (
     DSPCBSD_UNIQUE_4_CLASS_CODES,
     UNIFIED_10_CLASS_CODES,
     UNIFIED_10_NUM_CLASSES,
 )
-from models.rfdetr_10cls_replay.model import RFDETR10ClsEvalView
+from models.rfdetr_10cls_replay_copper.model import RFDETR10ClsEvalView
 
 
 def _quantiles(vals: list[float]) -> dict[str, float | None]:
@@ -163,7 +163,7 @@ def run_exam_a_pku_6cls(
     save_plots: bool = True,
     require_pycocotools: bool = True,
 ) -> dict[str, Any]:
-    """考場 A：PKU 高清大圖 6 類評測（`val` 鎖門檻 → `test` 鎖定門檻最終評測，整張原圖 Otsu 銅色化）。"""
+    """考場 A：PKU 高清大圖 6 類評測（`val` 鎖門檻 → `test` 鎖定門檻最終評測，整張原圖 Otsu 銅色化（保留焊盤色））。"""
     pku_view = RFDETR10ClsEvalView.for_exam_a_pku_6cls(detector)
 
     val_res = run_full_image_evaluation(
@@ -175,8 +175,8 @@ def run_exam_a_pku_6cls(
             output_eval_dir=(output_save_dir / "eval_pku_val") if output_save_dir is not None else None,
             eval_batch_size=eval_batch_size,
             fixed_conf=None,
-            image_preprocess_fn=recolor_copper_pil,
-            preprocess_name="otsu_copper",
+            image_preprocess_fn=recolor_copper_padkeep_pil,
+            preprocess_name="otsu_copper_padkeep",
             save_plots=save_plots,
             require_pycocotools=require_pycocotools,
             tile_config=tile_config,
@@ -194,8 +194,8 @@ def run_exam_a_pku_6cls(
             output_eval_dir=(output_save_dir / "eval_pku_test") if output_save_dir is not None else None,
             eval_batch_size=eval_batch_size,
             fixed_conf=locked_conf,
-            image_preprocess_fn=recolor_copper_pil,
-            preprocess_name="otsu_copper",
+            image_preprocess_fn=recolor_copper_padkeep_pil,
+            preprocess_name="otsu_copper_padkeep",
             save_plots=save_plots,
             require_pycocotools=require_pycocotools,
             tile_config=tile_config,
@@ -339,7 +339,7 @@ def run_10cls_demo_and_external4_analysis(
             rgb_im = raw_im.convert("RGB")
         iw, ih = rgb_im.size
 
-        copper_im = recolor_copper_pil(rgb_im, copper_is_bright=True)
+        copper_im = recolor_copper_padkeep_pil(rgb_im)
         tiles, windows = slice_pil_image_for_inference(copper_im, tile_config)
         per_tile_preds = detector.predict_tiles(tiles, conf=min_save_score, batch_size=eval_batch_size)
         validate_tile_predictions(per_tile_preds, len(tiles), UNIFIED_10_NUM_CLASSES)
@@ -396,10 +396,10 @@ def run_10cls_demo_and_external4_analysis(
     elapsed_sec = round(time.perf_counter() - t0, 2)
 
     # 1. 輸出合併去重後之完整 10 類預測 JSON
-    pred_10cls_path = demo_output_dir / "pku_test_10cls_predictions.json"
+    pred_10cls_path = demo_output_dir / "pku_test_10cls_predictions_copper_padkeep.json"
     pred_10cls_payload = {
         "experiment_name": experiment_name,
-        "preprocess_name": "otsu_copper",
+        "preprocess_name": "otsu_copper_padkeep",
         "model_info": detector.get_model_info(),
         "tile_config": tile_config.to_dict(),
         "min_save_score": min_save_score,
@@ -482,7 +482,7 @@ def run_10cls_demo_and_external4_analysis(
                 conf_thresh=conf_thresh,
                 highlight_codes=ext4_set,
             )
-        out_png = gallery_dir / f"demo_10cls_{Path(fname).stem}.png"
+        out_png = gallery_dir / f"demo_10cls_{Path(fname).stem}_copper_padkeep.png"
         vis.save(out_png, format="PNG")
         saved_gallery.append(out_png)
 
@@ -584,7 +584,7 @@ def _run_offline_dual_exam_smoke_test() -> None:
     """純本機免 PyTorch 閉環自檢：驗證考場 A（10→6）、考場 B（10→9 不切片不銅色化）與 10 類 Demo 渲染。"""
     import tempfile
     from core.tiling import compute_tile_grid, project_gt_boxes_to_tile
-    from models.rfdetr_10cls_replay.constants import DSPCBSD_9_CLASS_CODES, EXAM_A_PKU6_CLASS_CODES
+    from models.rfdetr_10cls_replay_copper.constants import DSPCBSD_9_CLASS_CODES, EXAM_A_PKU6_CLASS_CODES
 
     class _Mock10ClsDetector(BaseTileDetector):
         def __init__(self, tile_lookup: dict[tuple[int, int], list[dict[str, Any]]], whole_preds: list[dict[str, Any]]) -> None:
@@ -687,7 +687,7 @@ def _run_offline_dual_exam_smoke_test() -> None:
         assert len(res["demo"]["external_4cls_case_images"]) == 1
         assert (tp / "backup_out" / "demo_outputs" / "external_4cls_triggers.json").is_file()
         assert (tp / "backup_out" / "eval_dspcbsd_val" / "dspcbsd_anti_forgetting_summary.json").is_file()
-    print("[OK] models/rfdetr_10cls_replay/eval_and_demo.py 雙考場＋10類 Demo 渲染閉環自檢通過！")
+    print("[OK] models/rfdetr_10cls_replay_copper_padkeep/eval_and_demo.py 雙考場＋10類 Demo 渲染閉環自檢通過！")
 
 
 if __name__ == "__main__":

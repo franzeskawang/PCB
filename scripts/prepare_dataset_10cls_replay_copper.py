@@ -22,9 +22,9 @@
    - 考場 A：`pku_full_val/`（120 張原始 RGB 原圖，6 類 `MH, MB, OC, SH, SP, SC`）與 `pku_full_test/`（120 張）。
    - 考場 B：`dspcbsd_full_val/`（全部 2,051 張原始 RGB 原圖，9 類 `SH..BMFO`）。
 5. **Manifest、自動 Preflight 自檢與壓縮打包**：
-   - 輸出 `split_manifest_10cls_replay.json`（同步至 `data/splits/` 與 `data/prepared_10cls_replay/`）。
-   - 自動呼叫 `models.rfdetr_10cls_replay.preflight.check_10cls_replay_dataset_integrity()` 驗證零洩漏。
-   - 支援 `--pack-zip PCB_Project/data/pcb_10cls_replay_dataset.zip` 一鍵產出跨平台資料壓縮包。
+   - 輸出 `split_manifest_10cls_replay_copper.json`（同步至 `data/splits/` 與 `data/prepared_10cls_replay_copper/`）。
+   - 自動呼叫 `models.rfdetr_10cls_replay_copper.preflight.check_10cls_replay_dataset_integrity()` 驗證零洩漏。
+   - 支援 `--pack-zip PCB_Project/data/pcb_10cls_replay_copper_dataset.zip` 一鍵產出跨平台資料壓縮包。
 ======================================================================
 """
 
@@ -63,7 +63,7 @@ from core.constants import (  # noqa: E402
 )
 from core.copperize import recolor_copper_pil  # noqa: E402
 from core.tiling import TileConfig, compute_tile_grid, project_gt_boxes_to_tile  # noqa: E402
-from models.rfdetr_10cls_replay.constants import (  # noqa: E402
+from models.rfdetr_10cls_replay_copper.constants import (  # noqa: E402
     DOMAIN_DSPCBSD,
     DOMAIN_PKU,
     DSPCBSD_9_CLASS_CODES,
@@ -82,7 +82,7 @@ from models.rfdetr_10cls_replay.constants import (  # noqa: E402
     UNIFIED_10_CLASSES,
     VALID_IMAGE_ID_START,
 )
-from models.rfdetr_10cls_replay.preflight import check_10cls_replay_dataset_integrity  # noqa: E402
+from models.rfdetr_10cls_replay_copper.preflight import check_10cls_replay_dataset_integrity  # noqa: E402
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp"}
 
@@ -728,9 +728,9 @@ def main() -> None:
     parser.add_argument(
         "--manifest",
         type=Path,
-        default=PROJECT_ROOT / "data" / "splits" / "split_manifest_10cls_replay.json",
+        default=PROJECT_ROOT / "data" / "splits" / "split_manifest_10cls_replay_copper.json",
     )
-    parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "data" / "prepared_10cls_replay")
+    parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "data" / "prepared_10cls_replay_copper")
     parser.add_argument("--dspcbsd-train-target", type=int, default=REPLAY_DSPCBSD_TRAIN_TARGET)
     parser.add_argument("--dspcbsd-val-target", type=int, default=REPLAY_DSPCBSD_VAL_TARGET)
     parser.add_argument("--tile-size", type=int, default=DEFAULT_TILE_SIZE)
@@ -744,7 +744,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.verify_only:
-        rep = check_10cls_replay_dataset_integrity(args.out_dir, args.out_dir / "split_manifest_10cls_replay.json")
+        rep = check_10cls_replay_dataset_integrity(args.out_dir, args.out_dir / "split_manifest_10cls_replay_copper.json")
         print("[OK] --verify-only 自檢通過：", json.dumps(rep, indent=2, ensure_ascii=False))
         return
 
@@ -805,7 +805,7 @@ def main() -> None:
     export_exam_a_pku_6cls_dir(args.raw_pku_dir, pku_splits["test"], args.out_dir / "pku_full_test", "Test Boards 07/12")
     ds_full_val_info = export_exam_b_dspcbsd_9cls_dir(ds_val_all, args.out_dir / "dspcbsd_full_val")
 
-    print("\n=== [步驟 5/5] 寫入 split_manifest_10cls_replay.json 並執行 Preflight 零洩漏自檢 ===")
+    print("\n=== [步驟 5/5] 寫入 split_manifest_10cls_replay_copper.json 並執行 Preflight 零洩漏自檢 ===")
 
     def _pku_summary(recs: list[dict[str, Any]]) -> dict[str, Any]:
         ci = Counter(r["primary_class_6"] for r in recs)
@@ -868,9 +868,9 @@ def main() -> None:
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest_text = json.dumps(manifest, indent=2, ensure_ascii=False)
     args.manifest.write_text(manifest_text, encoding="utf-8")
-    out_manifest = args.out_dir / "split_manifest_10cls_replay.json"
+    out_manifest = args.out_dir / "split_manifest_10cls_replay_copper.json"
     out_manifest.write_text(manifest_text, encoding="utf-8")
-    print(f"[OK] 已寫入並同步 split_manifest_10cls_replay.json 至：{out_manifest}")
+    print(f"[OK] 已寫入並同步 split_manifest_10cls_replay_copper.json 至：{out_manifest}")
 
     # 自動呼叫 10 類 Preflight 驗證零洩漏與檔案一致性
     check_10cls_replay_dataset_integrity(args.out_dir, out_manifest)

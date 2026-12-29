@@ -165,3 +165,45 @@ PCB_Project/
 | **Google Colab** | Google Drive 內自動搜尋定位 | `/content/pcb_work/prepared_pku_6cls` | `<PCB_Project>/outputs/<實驗名>/`（同步存於 Drive） |
 | **Kaggle Notebook** | `/kaggle/input/...` 下自動搜尋定位（唯讀） | `/tmp/pcb_work/prepared_pku_6cls` | `/kaggle/working/outputs/<實驗名>/`（需用 Save Version 保留） |
 | **本機（Local GPU）** | 當前或上層目錄自動定位 | `<PCB_Project>/_local_work/prepared_pku_6cls` | `<PCB_Project>/outputs/<實驗名>/` |
+
+---
+
+## 六、權重與資料集下載（HuggingFace）
+
+權重與資料集太大，**不在 GitHub 上**（已由 `.gitignore` 排除），統一放在 HuggingFace：
+
+* 模型庫：<https://huggingface.co/Pao-Shiou/PCB>
+* 資料集庫：<https://huggingface.co/datasets/Pao-Shiou/PCB>
+
+| 檔案 | 所在庫 | 放到哪裡 | 用途 |
+| :--- | :--- | :--- | :--- |
+| `pku_6cls_6_2_2_dataset.zip` | 資料集 | `PCB_Project/data/` | 6 類三組實驗；10 類保留焊盤色版也需要 |
+| `pcb_10cls_replay_copper_dataset.zip` | 資料集 | `PCB_Project/data/` | 實驗 4、保留焊盤色版、合併策略對照 |
+| `pcb_10cls_replay_rawrgb_dataset.zip` | 資料集 | `PCB_Project/data/` | 實驗 5 |
+| `pcb_morph_lora_best_merged.pth` | 模型 | `PCB_Project/weights/` | **所有微調實驗的起始權重** |
+| `checkpoint_best_ema.pth` | 模型 | `PCB_Project/weights/` | 僅實驗 1 對照組 |
+| `outputs/<實驗名稱>/…` | 模型 | `PCB_Project/outputs/<實驗名稱>/` | 實驗 2、3、4 訓練完成的權重（`*_best_merged.pth` 供推論、`*_best_raw.pth`），以及實驗 4 的續訓檢查點 `_checkpoints/` |
+
+在 `PCB_Project/` 的上一層執行（zip 不必手動解壓，Notebook 步驟 1 會自動處理）：
+
+```bash
+pip install -U huggingface_hub
+hf download Pao-Shiou/PCB pku_6cls_6_2_2_dataset.zip pcb_10cls_replay_copper_dataset.zip pcb_10cls_replay_rawrgb_dataset.zip --repo-type dataset --local-dir PCB_Project/data
+hf download Pao-Shiou/PCB pcb_morph_lora_best_merged.pth checkpoint_best_ema.pth --local-dir PCB_Project/weights
+hf download Pao-Shiou/PCB --include "outputs/*" --local-dir PCB_Project
+```
+
+> 資料集庫中的 `pcb_10cls_replay_dataset.zip` 是銅色化版的舊檔名，請改用 `pcb_10cls_replay_copper_dataset.zip`。實驗 1 重跑所需的外部 5 類資料包 `pku_5cls_6_2_2_dataset.zip` **未上傳**，需向組長索取。
+
+### 各實驗完成狀態
+
+| 實驗 | Notebook | 狀態 |
+| :--- | :--- | :--- |
+| 實驗 1：外部 5 類 Zero-shot | `PCB_5cls_zeroshot.ipynb` | 已完成（結果在 `outputs/exp1_zeroshot/`） |
+| 實驗 2：6 類銅色化 | `PCB_6cls_copper.ipynb` | 已完成 |
+| 實驗 3：6 類原圖 | `PCB_6cls_rgb.ipynb` | 已完成 |
+| 6 類保留焊盤色 | `PCB_6cls_copper_padkeep.ipynb` | 尚無結果 |
+| 實驗 4：10 類銅色化回放 | `PCB_10cls_copper.ipynb` | 已完成 |
+| 10 類保留焊盤色 | `PCB_10cls_copper_padkeep.ipynb` | 尚無結果 |
+| 實驗 5：10 類純 RGB＋色彩隨機化 | `PCB_10cls_rgb_coloraug.ipynb` | 未完成（尚無最終權重與評測結果） |
+| 合併策略對照：IoS-NMS vs. WBF | `PCB_10cls_merge_ablation_copper.ipynb` | 已完成 |

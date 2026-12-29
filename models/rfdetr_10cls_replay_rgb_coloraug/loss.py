@@ -1,7 +1,7 @@
-"""統一 10 類部分標註遮罩損失（`models/rfdetr_10cls_replay/loss.py`）。
+"""統一 10 類部分標註遮罩損失（`models/rfdetr_10cls_replay_rgb_coloraug/loss.py`）。
 
 ======================================================================
-【檔案職責】
+【檔案職責（與實驗 4 數學完全等價、模型目錄獨立零耦合）】
 針對 PKU（僅標 6 類 `{0,1,2,3,4,9}`）與 DsPCBSD+（僅標 9 類 `{0..8}`）混合訓練的
 「部分標註（Partially Labeled）」場景，覆寫 `rfdetr==1.8.3` 之 `SetCriterion.loss_labels()`：
 
@@ -13,8 +13,6 @@
    - `domain == "dspcbsd"`：將未標註類別 `{9:MH}` 的背景負樣本位置損失權重設為 `0.0`。
    - 強制保護所有匹配正樣本位置（`eff_mask[pos_ind] = 1.0`），並 100% 維持 `loss_boxes`
      （L1 + GIoU）、`loss_cardinality` 與匈牙利匹配原版數學不變。
-   - 透過覆寫 `SetCriterion.loss_labels`，父類 `SetCriterion.forward` 自動同步套用至
-     最後一層 Decoder、全部 `aux_outputs` 與 two-stage `enc_outputs`。
 3. **多進程 DDP 與 EMA 安全設計**：
    - 本類別位於模組頂層且以純 Python `dict[int, str]` 儲存 `image_id -> domain`（絕不註冊
      `persistent=True` 整數 Buffer），100% 相容 `RFDETREMACallback` 的 `AveragedModel(use_buffers=True)`
@@ -30,7 +28,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from models.rfdetr_10cls_replay.constants import (
+from models.rfdetr_10cls_replay_rgb_coloraug.constants import (
     DOMAIN_DSPCBSD,
     DOMAIN_PKU,
     PARTIAL_LABEL_UNLABELED_IDS,
@@ -358,10 +356,8 @@ def run_partial_label_loss_self_test() -> None:
             image_id_to_domain=domain_map,
             ia_bce_loss=use_ia_bce,
         )
-        # 斷言沒有 persistent buffer（免疫 EMA AveragedModel）
         assert list(crit.named_buffers()) == [], "PartialLabelSetCriterion 不得註冊任何 buffer！"
 
-        # Batch: image 0 = PKU (GT: 0:SH, 9:MH), image 1 = DsPCBSD+ (GT: 5:HB, 8:BMFO)
         pred_logits = torch.randn(2, 12, num_logits_cls, requires_grad=True)
         pred_boxes = torch.rand(2, 12, 4).clamp(0.1, 0.9)
         outputs = {"pred_logits": pred_logits, "pred_boxes": pred_boxes}
@@ -383,19 +379,16 @@ def run_partial_label_loss_self_test() -> None:
         grad = pred_logits.grad
         assert grad is not None
 
-        # 1. PKU 圖：未標註類別 {5,6,7,8} 梯度必須精準歸零，有標註類別 {0,1,2,3,4,9} 非零
         pku_unlabeled_grad = grad[0, :, [5, 6, 7, 8]].abs().max().item()
         pku_labeled_grad = grad[0, :, [0, 1, 2, 3, 4, 9]].abs().min().item()
         assert pku_unlabeled_grad == 0.0, f"PKU 未標註類梯度未歸零：{pku_unlabeled_grad}"
         assert pku_labeled_grad > 0.0, "PKU 有標註類梯度不應為零！"
 
-        # 2. DsPCBSD+ 圖：未標註類別 {9} 梯度必須精準歸零，有標註類別 {0..8} 非零
         ds_unlabeled_grad = grad[1, :, [9]].abs().max().item()
         ds_labeled_grad = grad[1, :, list(range(9))].abs().min().item()
         assert ds_unlabeled_grad == 0.0, f"DsPCBSD+ 未標註類 MH 梯度未歸零：{ds_unlabeled_grad}"
         assert ds_labeled_grad > 0.0, "DsPCBSD+ 有標註類梯度不應為零！"
 
-        # 3. 驗證正樣本梯度與原版 SetCriterion 誤差 < 1e-6
         ref_crit = SetCriterion(
             num_classes=num_logits_cls,
             matcher=_DummyMatcher(),
@@ -415,7 +408,6 @@ def run_partial_label_loss_self_test() -> None:
         )
         assert pos_diff < 1e-6, f"正樣本梯度與原版 SetCriterion 出現偏差：{pos_diff}"
 
-        # 4. 驗證未知 image_id 會 Fail-Fast
         bad_targets = [
             {"image_id": torch.tensor([999999]), "labels": torch.tensor([0]), "boxes": torch.tensor([[0.5, 0.5, 0.2, 0.2]])},
             targets[1],
@@ -426,7 +418,7 @@ def run_partial_label_loss_self_test() -> None:
         except KeyError:
             pass
 
-    print("[OK] models/rfdetr_10cls_replay/loss.py Partial-Label 精確梯度歸零自檢通過（ia_bce=True & False）！")
+    print("[OK] models/rfdetr_10cls_replay_rgb_coloraug/loss.py Partial-Label 精確梯度歸零自檢通過（ia_bce=True & False）！")
 
 
 if __name__ == "__main__":

@@ -41,7 +41,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from models.rfdetr_10cls_replay.constants import (  # noqa: E402
+from models.rfdetr_10cls_replay_copper.constants import (  # noqa: E402
     DSPCBSD_9_CLASS_CODES,
     DSPCBSD_9_NUM_CLASSES,
     DSPCBSD_EXPECTED_TRAIN_COUNT,

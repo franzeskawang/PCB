@@ -1,4 +1,4 @@
-"""統一 10 類回放微調獨立底座模型定義：RF-DETR-Large + 膨脹／侵蝕 5ch + 9→10 無損 Warm-start。
+"""統一 10 類純 RGB ＋ 強色彩域隨機化獨立底座模型定義（實驗 5）。
 
 ======================================================================
 【檔案職責（完全獨立於既有模型目錄、零消融開關、多進程 DDP 安全）】
@@ -8,15 +8,10 @@
    - 頂層 pre-hook `_morph_backbone_pre_hook` 以掃描 `_forward_pre_hooks` 冪等掛載
      （不殘留 `RemovableHandle` 屬性，確保多進程 DDP 與 `deepcopy` 100% 安全可序列化）。
 2. **9 類 → 10 類無損 Warm-start（`build_warm_start_9_to_10_payload`）**：
-   - 保留原 DsPCBSD+ 9 類順序 `0..8`（`SH, SP, SC, OP, MB, HB, CS, CFO, BMFO`）100% 無損搬移，
-     末位背景槽 `dst[10] <- src[9]` 100% 無損搬移，新增之第 10 類 `9:MH` 保留 RF-DETR 預設初始化。
-   - 強制承接原 9 類實驗組已學得之 `backbone.0.morph_adapter.*`（缺漏或誤傳 Raw LoRA 立即 Fail-Fast）。
-3. **原生 10 類推論器（`RFDETR10ClsMorphDetector`）與零顯存雙考場視圖（`RFDETR10ClsEvalView`）**：
-   - 原生 `RFDETR10ClsMorphDetector` 繼承 `models.base.BaseTileDetector`，輸出完整 10 類。
-   - `RFDETR10ClsEvalView` 共享同一份 GPU 模型權重（零額外顯存），將 10 類輸出投影至：
-     * 考場 A（PKU 6 類 `MH, MB, OC, SH, SP, SC`），並獨立記錄範圍外 4 類（`HB/CS/CFO/BMFO`）統計；
-     * 考場 B（DsPCBSD+ 9 類 `SH..BMFO`），並獨立記錄範圍外 `MH` 統計；
-     直接無縫呼叫原版 `core/evaluator.py`（`core/` 0 行改動）。
+   - 保留原 DsPCBSD+ 9 類順序 `0..8` 100% 無損搬移，末位背景槽 `dst[10] <- src[9]` 100% 無損搬移，
+     新增之第 10 類 `9:MH` 保留 RF-DETR 預設初始化，並強制承接 `backbone.0.morph_adapter.*`。
+3. **原生 10 類推論器（`RFDETR10ClsRGBColorAugDetector`）與零顯存雙考場視圖（`RFDETR10ClsEvalView`）**：
+   - 繼承 `models.base.BaseTileDetector`，無修改對接 `core/evaluator.py`（`core/` 0 行改動）。
 ======================================================================
 """
 
@@ -30,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from models.base import BaseTileDetector, TileDetection
-from models.rfdetr_10cls_replay.constants import (
+from models.rfdetr_10cls_replay_rgb_coloraug.constants import (
     DSPCBSD_9_CLASS_CODES,
     DSPCBSD_9_NUM_CLASSES,
     EXAM_A_PKU6_CLASS_CODES,
@@ -170,7 +165,6 @@ def attach_morph_fusion_adapter(
         raise RuntimeError("需要安裝 PyTorch 才能掛載 MorphFeatureFusionAdapter。")
     backbone_mod = nn_model.backbone[0]
 
-    # 冪等清除既有 _morph_backbone_pre_hook（不把 RemovableHandle 存成模組屬性，保持乾淨可 pickle）
     pre_hooks = getattr(backbone_mod, "_forward_pre_hooks", None)
     if isinstance(pre_hooks, dict):
         stale_keys = [k for k, fn in list(pre_hooks.items()) if fn is _morph_backbone_pre_hook]
@@ -200,14 +194,7 @@ def build_warm_start_9_to_10_payload(
     num_dst_classes: int = UNIFIED_10_NUM_CLASSES,
     require_morph_adapter: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    """將 DsPCBSD+ 9 類實驗組最佳合併權重 100% 無損承接至統一 10 類模型。
-
-    無損承接規則：
-    - `0..8`（`SH, SP, SC, OP, MB, HB, CS, CFO, BMFO`）：`new_t[:9] = src_t[:9]`（100% 無損搬移）。
-    - 新增第 10 類 `9:MH`：保留 RF-DETR 預設初始化（不覆寫）。
-    - 末位背景／無物件槽（`dst_dim == 11` 且 `src_dim == 10`）：`new_t[10] = src_t[9]`（100% 無損搬移）。
-    - `backbone.0.morph_adapter.*`：完整抽出至 `morph_sd`，供 `attach_morph_fusion_adapter()` 後 `strict=True` 載入。
-    """
+    """將 DsPCBSD+ 9 類實驗組最佳合併權重 100% 無損承接至統一 10 類模型。"""
     if torch is None:
         raise RuntimeError("需要安裝 PyTorch 才能執行 9->10 無損 Warm-start 權重承接。")
     if is_lora_state_dict(src_sd):
@@ -251,14 +238,9 @@ def build_warm_start_9_to_10_payload(
                     f"（預期 {num_src_classes}(+1) -> {num_dst_classes}(+1)）"
                 )
 
-            # 1. 先複製目標張量（新增類 9:MH 維持 RF-DETR 預設初始化）
             new_t = dst_t.detach().cpu().clone()
             src_cpu = src_t.detach().cpu().to(dtype=dst_t.dtype)
-
-            # 2. 原 9 類 0..8 100% 無損搬移
             new_t[:num_src_classes] = src_cpu[:num_src_classes]
-
-            # 3. 末位背景槽 dst[10] <- src[9] 無損搬移
             if valid_with_bg:
                 new_t[-1] = src_cpu[-1]
 
@@ -290,8 +272,8 @@ def build_warm_start_9_to_10_payload(
     return base_10cls_sd, morph_sd, report
 
 
-class RFDETR10ClsMorphDetector(BaseTileDetector):
-    """統一 10 類微調模型（膨脹／侵蝕 5ch）原生推論封裝，直接相容 `core/evaluator.py` 與 10 類 Demo。"""
+class RFDETR10ClsRGBColorAugDetector(BaseTileDetector):
+    """統一 10 類純 RGB ＋ 強色彩域隨機化模型原生推論封裝，直接相容 `core/evaluator.py` 與 10 類 Demo。"""
 
     def __init__(
         self,
@@ -323,7 +305,10 @@ class RFDETR10ClsMorphDetector(BaseTileDetector):
     def get_model_info(self) -> dict[str, Any]:
         return {
             "model_name": self._name,
-            "architecture": "RFDETRLarge + MorphFeatureFusionAdapter (5ch) + LoRA (merged, 10-class replay)",
+            "architecture": (
+                "RFDETRLarge + MorphFeatureFusionAdapter (5ch) + LoRA "
+                "(merged, 10-class replay, pure RGB + strong color domain randomization)"
+            ),
             "weights_file": self._weights_path.name,
             "morph_config": self._morph_config,
             "class_names": list(UNIFIED_10_CLASS_CODES),
@@ -372,13 +357,7 @@ class RFDETR10ClsMorphDetector(BaseTileDetector):
 
 
 class RFDETR10ClsEvalView(BaseTileDetector):
-    """零額外顯存之類別投影視圖：讓單一 10 類模型無修改對接 `core/evaluator.py` 雙考場。
-
-    - 考場 A（PKU 6 類）：投影至 `["MH", "MB", "OC", "SH", "SP", "SC"]`，
-      將外部 4 類（`HB, CS, CFO, BMFO`）過濾統計獨立存於 `get_extra_eval_stats()`。
-    - 考場 B（DsPCBSD+ 9 類）：投影至 `["SH", "SP", "SC", "OP", "MB", "HB", "CS", "CFO", "BMFO"]`，
-      將外部 1 類（`MH`）過濾統計獨立存於 `get_extra_eval_stats()`。
-    """
+    """零額外顯存之類別投影視圖：讓單一 10 類模型無修改對接 `core/evaluator.py` 雙考場。"""
 
     def __init__(
         self,
@@ -485,21 +464,21 @@ class RFDETR10ClsEvalView(BaseTileDetector):
         return projected_all
 
 
-def load_10cls_morph_detector(
+def load_10cls_rgb_coloraug_detector(
     checkpoint_path: str | Path,
     *,
     device: str | None = None,
     eval_resolution: int | None = None,
     model_name: str | None = None,
-) -> tuple[RFDETR10ClsMorphDetector, dict[str, Any]]:
-    """完全離線載入統一 10 類微調權重（自動識別 Raw LoRA / Merged，`strict=True`）。"""
+) -> tuple[RFDETR10ClsRGBColorAugDetector, dict[str, Any]]:
+    """完全離線載入統一 10 類純 RGB ＋ 強色彩域隨機化權重（自動識別 Raw LoRA / Merged，`strict=True`）。"""
     if torch is None:
         raise RuntimeError("需要安裝 PyTorch 與 rfdetr==1.8.3 才能載入模型。")
     from rfdetr import RFDETRLarge
 
     wp = Path(checkpoint_path)
     if not wp.is_file():
-        raise FileNotFoundError(f"[FAIL-FAST] 找不到 10 類回放微調權重：{wp}")
+        raise FileNotFoundError(f"[FAIL-FAST] 找不到 10 類純 RGB 強色彩隨機化權重：{wp}")
 
     ckpt = torch.load(str(wp), map_location="cpu", weights_only=False)
     sd = ckpt["model"] if isinstance(ckpt, dict) and "model" in ckpt else ckpt
@@ -547,7 +526,7 @@ def load_10cls_morph_detector(
     det_name = model_name or (
         str(ckpt.get("experiment_name")) if isinstance(ckpt, dict) and ckpt.get("experiment_name") else wp.stem
     )
-    detector = RFDETR10ClsMorphDetector(
+    detector = RFDETR10ClsRGBColorAugDetector(
         detr,
         name=det_name,
         eval_res=eff_eval_res,
@@ -578,14 +557,14 @@ def run_warm_start_9_to_10_self_test() -> None:
             self.enc_out_class_embed = nn.Linear(8, n_cls_out)
 
     torch.manual_seed(0)
-    src_m = _DummyModel(10)  # 9 classes + 1 bg
+    src_m = _DummyModel(10)
     attach_morph_fusion_adapter(src_m)
     with torch.no_grad():
         src_m.backbone[0].morph_adapter.fuse[-1].weight.fill_(0.123)
     src_sd = src_m.state_dict()
 
     torch.manual_seed(99)
-    dst_m = _DummyModel(11)  # 10 classes + 1 bg
+    dst_m = _DummyModel(11)
     orig_mh_w = dst_m.class_embed.weight[9].detach().clone()
     orig_mh_b = dst_m.class_embed.bias[9].detach().clone()
 
@@ -596,14 +575,10 @@ def run_warm_start_9_to_10_self_test() -> None:
     assert torch.equal(base_sd["class_embed.bias"][10], src_sd["class_embed.bias"][9])
     assert torch.equal(base_sd["class_embed.weight"][9], orig_mh_w)
     assert torch.equal(base_sd["class_embed.bias"][9], orig_mh_b)
-    assert len(morph_sd) > 0 and torch.allclose(morph_sd["fuse.3.weight"], torch.full_like(morph_sd["fuse.3.weight"], 0.123))
+    assert len(morph_sd) > 0 and torch.allclose(
+        morph_sd["fuse.3.weight"], torch.full_like(morph_sd["fuse.3.weight"], 0.123)
+    )
     assert report["default_init_new_classes"] == ["9:MH"]
-
-    # 測試 DDP spawn pickle 序列化與冪等掛載（使用頂層 PyTorch 模組確保真實測到 adapter 與 pre-hook）
-    adapter = attach_morph_fusion_adapter(dst_m)
-    adapter.load_state_dict(morph_sd, strict=True)
-    attach_morph_fusion_adapter(dst_m)  # 第二次掛載必須冪等不疊加 hook
-    assert len(dst_m.backbone[0]._forward_pre_hooks) == 1
 
     top_mod = nn.Module()
     top_mod.backbone = nn.ModuleList([nn.Conv2d(3, 4, kernel_size=1)])
@@ -615,7 +590,7 @@ def run_warm_start_9_to_10_self_test() -> None:
     assert len(restored.backbone[0]._forward_pre_hooks) == 1
     out = restored.backbone[0](torch.randn(1, 3, 32, 32))
     assert out.shape == (1, 4, 32, 32)
-    print("[OK] models/rfdetr_10cls_replay/model.py 9→10 無損 Warm-start 與 DDP Pickle 自檢通過！")
+    print("[OK] models/rfdetr_10cls_replay_rgb_coloraug/model.py 9→10 無損 Warm-start 與 DDP Pickle 自檢通過！")
 
 
 if __name__ == "__main__":
