@@ -207,6 +207,19 @@ python legacy/scripts/prepare_dataset_5cls.py --pack-zip    # 切片並打包成
 
 完成後把 `data/pku_5cls_6_2_2_dataset.zip` 放到 `PCB_Project/data/`。切分母板與隨機種子（`seed=42`）皆固定，重切後的切分、檔名與標註與原資料包相同。
 
+### 重新產生其他資料包（HuggingFace 無法使用時的備援，免 GPU）
+
+同樣在 repo 根目錄 `PCB/` 執行：
+
+```bash
+pip install pillow numpy matplotlib
+python scripts/download_pku_pcb.py      # PKU 原圖
+python scripts/download_dspcbsd.py      # DsPCBSD+ 原圖（兩個 10 類資料包需要）
+python scripts/prepare_dataset_6cls.py --pack-zip PCB_Project/data/pku_6cls_6_2_2_dataset.zip
+python scripts/prepare_dataset_10cls_replay_copper.py --pack-zip PCB_Project/data/pcb_10cls_replay_copper_dataset.zip
+python scripts/prepare_dataset_10cls_replay_rawrgb.py --pack-zip PCB_Project/data/pcb_10cls_replay_rawrgb_dataset.zip
+```
+
 ### 各實驗完成狀態
 
 | 實驗 | Notebook | 狀態 |

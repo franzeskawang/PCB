@@ -40,7 +40,8 @@ PCB/
 │   ├── download_dspcbsd.py              #   下載並清洗 Kaggle DsPCBSD+（8,208 train + 2,051 val）
 │   ├── prepare_dataset.py               #   [歷史留存] 早期 6 類 8/2 母板 Group Split 資料準備
 │   ├── prepare_dataset_6cls.py          #   完整 6 類 6/2/2 母板雙版本（原圖＋銅色化）資料準備與打包
-│   └── prepare_dataset_10cls_replay_copper.py  # 統一 10 類（PKU 銅色化切片＋DsPCBSD+ 1:1 均衡回放＋雙考場）資料準備與打包
+│   ├── prepare_dataset_10cls_replay_copper.py  # 統一 10 類（PKU 銅色化切片＋DsPCBSD+ 1:1 均衡回放＋雙考場）資料準備與打包
+│   └── prepare_dataset_10cls_replay_rawrgb.py  # 統一 10 類純 RGB 版（實驗 5；共用銅色化版流程，PKU 切片不銅色化）
 │
 ├── notebooks/                           # 跨平台（Colab / Kaggle / 本機）實驗 `.ipynb` 同步副本（與 PCB_Project/ 內同名檔一致）
 │   ├── PCB_6cls_copper.ipynb                  # 實驗 2：完整 6 類微調（消融組 A：Otsu 銅色化）
@@ -155,6 +156,19 @@ python legacy/scripts/prepare_dataset_5cls.py --pack-zip    # 切片並打包成
 ```
 
 完成後把 `data/pku_5cls_6_2_2_dataset.zip` 放到 `PCB_Project/data/`。切分母板與隨機種子（`seed=42`）皆固定，重切後的切分、檔名與標註與原資料包相同。
+
+### 重新產生其他資料包（HuggingFace 無法使用時的備援，免 GPU）
+
+同樣在 repo 根目錄 `PCB/` 執行：
+
+```bash
+pip install pillow numpy matplotlib
+python scripts/download_pku_pcb.py      # PKU 原圖
+python scripts/download_dspcbsd.py      # DsPCBSD+ 原圖（兩個 10 類資料包需要）
+python scripts/prepare_dataset_6cls.py --pack-zip PCB_Project/data/pku_6cls_6_2_2_dataset.zip
+python scripts/prepare_dataset_10cls_replay_copper.py --pack-zip PCB_Project/data/pcb_10cls_replay_copper_dataset.zip
+python scripts/prepare_dataset_10cls_replay_rawrgb.py --pack-zip PCB_Project/data/pcb_10cls_replay_rawrgb_dataset.zip
+```
 
 ### 各實驗完成狀態
 

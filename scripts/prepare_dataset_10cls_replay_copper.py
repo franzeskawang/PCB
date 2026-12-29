@@ -25,6 +25,8 @@
    - 輸出 `split_manifest_10cls_replay_copper.json`（同步至 `data/splits/` 與 `data/prepared_10cls_replay_copper/`）。
    - 自動呼叫 `models.rfdetr_10cls_replay_copper.preflight.check_10cls_replay_dataset_integrity()` 驗證零洩漏。
    - 支援 `--pack-zip PCB_Project/data/pcb_10cls_replay_copper_dataset.zip` 一鍵產出跨平台資料壓縮包。
+6. **純 RGB 版（實驗 5）**：由 `scripts/prepare_dataset_10cls_replay_rawrgb.py` 以 `main(raw_rgb=True)` 共用本檔流程，
+   唯一差異為 PKU 切片不做銅色化（另有清單檔名與前處理標記）。
 ======================================================================
 """
 
@@ -83,6 +85,11 @@ from models.rfdetr_10cls_replay_copper.constants import (  # noqa: E402
     VALID_IMAGE_ID_START,
 )
 from models.rfdetr_10cls_replay_copper.preflight import check_10cls_replay_dataset_integrity  # noqa: E402
+from models.rfdetr_10cls_replay_rgb_coloraug.constants import (  # noqa: E402
+    PKU_MANIFEST_PREPROCESS_TAG,
+    STRONG_COLOR_AUG_CONFIG,
+)
+from models.rfdetr_10cls_replay_rgb_coloraug.preflight import check_10cls_rawrgb_dataset_integrity  # noqa: E402
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp"}
 
@@ -375,6 +382,7 @@ def export_mixed_10cls_coco_split(
     seed: int,
     image_id_start: int,
     split_label: str,
+    raw_rgb: bool = False,
 ) -> dict[str, Any]:
     if out_split_dir.exists():
         shutil.rmtree(out_split_dir)
@@ -433,13 +441,13 @@ def export_mixed_10cls_coco_split(
         with Image.open(raw_pku_img_dir / img_name) as im:
             rgb_full = im.convert("RGB")
         # 關鍵：一律在整張原圖層級先做 Otsu 銅色化再切塊，杜絕單塊 Otsu 門檻飄移
-        copper_full = recolor_copper_pil(rgb_full, copper_is_bright=True)
+        pku_full = rgb_full if raw_rgb else recolor_copper_pil(rgb_full, copper_is_bright=True)
 
         for entry in entries:
             rec = entry["rec"]
             win = entry["window"]
             tile_fname = f"pku__{rec['stem']}__r{win.row:02d}_c{win.col:02d}_x{win.x1}_y{win.y1}.jpg"
-            copper_full.crop((win.x1, win.y1, win.x2, win.y2)).save(
+            pku_full.crop((win.x1, win.y1, win.x2, win.y2)).save(
                 out_img_dir / tile_fname, format="JPEG", quality=95
             )
             coco["images"].append(
@@ -536,6 +544,7 @@ def export_exam_a_pku_6cls_dir(
     split_records: list[dict[str, Any]],
     out_dir: Path,
     split_title: str,
+    raw_rgb: bool = False,
 ) -> dict[str, Any]:
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -607,7 +616,7 @@ def export_exam_a_pku_6cls_dir(
     (out_dir / "data.yaml").write_text("\n".join(yaml_lines) + "\n", encoding="utf-8")
 
     info = {
-        "dataset_name": f"Exam A: PKU-Market-PCB Full 6-Class ({split_title})",
+        "dataset_name": f"Exam A: PKU-Market-PCB Full 6-Class{' Raw RGB' if raw_rgb else ''} ({split_title})",
         "label_format": "voc_xml",
         "num_images": len(split_records),
         "num_annotations": len(coco["annotations"]),
@@ -721,16 +730,19 @@ def pack_10cls_zip(prepared_dir: Path, zip_out: Path) -> Path:
     return zip_out
 
 
-def main() -> None:
+def main(raw_rgb: bool = False) -> None:
+    variant = "rawrgb" if raw_rgb else "copper"
+    manifest_name = f"split_manifest_10cls_replay_{variant}.json"
+    check_integrity = check_10cls_rawrgb_dataset_integrity if raw_rgb else check_10cls_replay_dataset_integrity
     parser = argparse.ArgumentParser(description="統一 10 類經驗回放資料集準備與打包腳本")
     parser.add_argument("--raw-pku-dir", type=Path, default=PROJECT_ROOT / "data" / "raw_pku_pcb")
     parser.add_argument("--raw-dspcbsd-dir", type=Path, default=PROJECT_ROOT / "data" / "raw_dspcbsd")
     parser.add_argument(
         "--manifest",
         type=Path,
-        default=PROJECT_ROOT / "data" / "splits" / "split_manifest_10cls_replay_copper.json",
+        default=PROJECT_ROOT / "data" / "splits" / manifest_name,
     )
-    parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "data" / "prepared_10cls_replay_copper")
+    parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "data" / f"prepared_10cls_replay_{variant}")
     parser.add_argument("--dspcbsd-train-target", type=int, default=REPLAY_DSPCBSD_TRAIN_TARGET)
     parser.add_argument("--dspcbsd-val-target", type=int, default=REPLAY_DSPCBSD_VAL_TARGET)
     parser.add_argument("--tile-size", type=int, default=DEFAULT_TILE_SIZE)
@@ -744,7 +756,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.verify_only:
-        rep = check_10cls_replay_dataset_integrity(args.out_dir, args.out_dir / "split_manifest_10cls_replay_copper.json")
+        rep = check_integrity(args.out_dir, args.out_dir / manifest_name)
         print("[OK] --verify-only 自檢通過：", json.dumps(rep, indent=2, ensure_ascii=False))
         return
 
@@ -785,6 +797,7 @@ def main() -> None:
         seed=args.seed,
         image_id_start=TRAIN_IMAGE_ID_START,
         split_label="train",
+        raw_rgb=raw_rgb,
     )
     va_mixed_stats = export_mixed_10cls_coco_split(
         raw_pku_dir=args.raw_pku_dir,
@@ -795,17 +808,18 @@ def main() -> None:
         seed=args.seed + 1,
         image_id_start=VALID_IMAGE_ID_START,
         split_label="valid",
+        raw_rgb=raw_rgb,
     )
     assert set(tr_mixed_stats["pku_source_stems"]).isdisjoint(set(va_mixed_stats["pku_source_stems"])), (
         "PKU 切片原圖洩漏！"
     )
 
     print("\n=== [步驟 4/5] 產出雙考場獨立評測目錄（考場 A: PKU 6類｜考場 B: DsPCBSD+ 9類） ===")
-    export_exam_a_pku_6cls_dir(args.raw_pku_dir, pku_splits["val"], args.out_dir / "pku_full_val", "Validation Boards 08/11")
-    export_exam_a_pku_6cls_dir(args.raw_pku_dir, pku_splits["test"], args.out_dir / "pku_full_test", "Test Boards 07/12")
+    export_exam_a_pku_6cls_dir(args.raw_pku_dir, pku_splits["val"], args.out_dir / "pku_full_val", "Validation Boards 08/11", raw_rgb)
+    export_exam_a_pku_6cls_dir(args.raw_pku_dir, pku_splits["test"], args.out_dir / "pku_full_test", "Test Boards 07/12", raw_rgb)
     ds_full_val_info = export_exam_b_dspcbsd_9cls_dir(ds_val_all, args.out_dir / "dspcbsd_full_val")
 
-    print("\n=== [步驟 5/5] 寫入 split_manifest_10cls_replay_copper.json 並執行 Preflight 零洩漏自檢 ===")
+    print(f"\n=== [步驟 5/5] 寫入 {manifest_name} 並執行 Preflight 零洩漏自檢 ===")
 
     def _pku_summary(recs: list[dict[str, Any]]) -> dict[str, Any]:
         ci = Counter(r["primary_class_6"] for r in recs)
@@ -834,9 +848,21 @@ def main() -> None:
             "num_boxes": r["num_boxes"],
         }
 
+    dataset_fields: dict[str, Any] = {
+        "dataset": "Unified 10-Class PCB Replay Dataset (PKU 6/2/2 Otsu-Copper Tiles + DsPCBSD+ 1:1 Balanced Raw Replay)",
+    }
+    if raw_rgb:
+        dataset_fields = {
+            "dataset": "Unified 10-Class PCB Replay Dataset - Pure Raw RGB (PKU 6/2/2 Raw RGB Tiles + DsPCBSD+ 1:1 Balanced Raw Replay)",
+            "experiment_variant": "pure_rgb_strong_color_domain_randomization",
+            "pku_preprocess": PKU_MANIFEST_PREPROCESS_TAG,
+            "dspcbsd_preprocess": "raw_rgb",
+            "intended_train_aug_config": STRONG_COLOR_AUG_CONFIG,
+        }
+
     manifest = {
         "created_at": datetime.now().isoformat(timespec="seconds"),
-        "dataset": "Unified 10-Class PCB Replay Dataset (PKU 6/2/2 Otsu-Copper Tiles + DsPCBSD+ 1:1 Balanced Raw Replay)",
+        **dataset_fields,
         "classes": list(UNIFIED_10_CLASS_CODES),
         "exam_a_pku6_classes": list(EXAM_A_PKU6_CLASS_CODES),
         "exam_b_dspcbsd9_classes": list(DSPCBSD_9_CLASS_CODES),
@@ -868,12 +894,12 @@ def main() -> None:
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest_text = json.dumps(manifest, indent=2, ensure_ascii=False)
     args.manifest.write_text(manifest_text, encoding="utf-8")
-    out_manifest = args.out_dir / "split_manifest_10cls_replay_copper.json"
+    out_manifest = args.out_dir / manifest_name
     out_manifest.write_text(manifest_text, encoding="utf-8")
-    print(f"[OK] 已寫入並同步 split_manifest_10cls_replay_copper.json 至：{out_manifest}")
+    print(f"[OK] 已寫入並同步 {manifest_name} 至：{out_manifest}")
 
     # 自動呼叫 10 類 Preflight 驗證零洩漏與檔案一致性
-    check_10cls_replay_dataset_integrity(args.out_dir, out_manifest)
+    check_integrity(args.out_dir, out_manifest)
     print("[OK] 10 類多域資料集零洩漏與完整性自檢 100% 通過！")
 
     if args.pack_zip is not None:
