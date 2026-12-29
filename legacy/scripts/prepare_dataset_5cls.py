@@ -57,9 +57,10 @@ from typing import Any
 
 from PIL import Image
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+CODE_ROOT = PROJECT_ROOT / "PCB_Project"  # 根目錄 models/ 已無 rfdetr_9cls_zeroshot，改用代跑包內的 core/ 與 models/
+if str(CODE_ROOT) not in sys.path:
+    sys.path.insert(0, str(CODE_ROOT))
 
 from core.constants import (  # noqa: E402
     DEFAULT_BG_TILE_RATIO,

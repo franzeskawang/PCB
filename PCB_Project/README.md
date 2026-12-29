@@ -193,7 +193,19 @@ hf download Pao-Shiou/PCB pcb_morph_lora_best_merged.pth checkpoint_best_ema.pth
 hf download Pao-Shiou/PCB --include "outputs/*" --local-dir PCB_Project
 ```
 
-> 資料集庫中的 `pcb_10cls_replay_dataset.zip` 是銅色化版的舊檔名，請改用 `pcb_10cls_replay_copper_dataset.zip`。實驗 1 重跑所需的外部 5 類資料包 `pku_5cls_6_2_2_dataset.zip` **未上傳**，需向組長索取。
+> 資料集庫中的 `pcb_10cls_replay_dataset.zip` 是銅色化版的舊檔名，請改用 `pcb_10cls_replay_copper_dataset.zip`。實驗 1 重跑所需的外部 5 類資料包未上傳，請用下方指令自行切出。
+
+### 重新產生外部 5 類資料包（僅重跑實驗 1 需要，免 GPU）
+
+在 repo 根目錄 `PCB/` 執行（需要整個 repo，不能只有 `PCB_Project/`）：
+
+```bash
+pip install pillow numpy matplotlib
+python scripts/download_pku_pcb.py                          # 下載 PKU 原圖至 data/raw_pku_pcb/（已有可略過）
+python legacy/scripts/prepare_dataset_5cls.py --pack-zip    # 切片並打包成 data/pku_5cls_6_2_2_dataset.zip
+```
+
+完成後把 `data/pku_5cls_6_2_2_dataset.zip` 放到 `PCB_Project/data/`。切分母板與隨機種子（`seed=42`）皆固定，重切後的切分、檔名與標註與原資料包相同。
 
 ### 各實驗完成狀態
 

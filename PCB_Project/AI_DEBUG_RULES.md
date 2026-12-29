@@ -31,18 +31,18 @@
 ## 二、全面鎖定禁止修改的範圍（除第一節環境白名單外皆不可動）
 
 1. **請勿修改 `core/` 與 `models/` 資料夾內任何 `.py` 程式碼**：
-   * 包含 `core/constants.py`（跨實驗共用不變常數與瑕疵總字典）、`core/tiling.py`、`core/copperize.py`、`core/plot_utils.py`、`core/preflight.py`（完全模型／類別無關之通用急煞）、`core/evaluator.py`、`models/base.py`、`models/rfdetr_9cls_zeroshot/`（含專屬 `constants.py`）、`models/rfdetr_6cls_finetune/`（含專屬 `constants.py`）、`models/rfdetr_10cls_replay_copper/`（含專屬 `constants.py`、`loss.py`、`model.py`、`preflight.py`、`train.py`、`eval_and_demo.py`）。
+   * 包含 `core/constants.py`（跨實驗共用不變常數與瑕疵總字典）、`core/tiling.py`、`core/copperize.py`、`core/copperize_padkeep.py`、`core/plot_utils.py`、`core/preflight.py`（完全模型／類別無關之通用急煞）、`core/evaluator.py`、`models/base.py`、`models/rfdetr_9cls_zeroshot/`（含專屬 `constants.py`）、`models/rfdetr_6cls_finetune/`（含專屬 `constants.py`）、`models/rfdetr_10cls_replay_copper/`（含專屬 `constants.py`、`loss.py`、`model.py`、`preflight.py`、`train.py`、`eval_and_demo.py`）、`models/rfdetr_10cls_replay_copper_padkeep/`（含 `data.py`、`train.py`、`eval_and_demo.py`）、`models/rfdetr_10cls_replay_rgb_coloraug/`（含專屬 `constants.py`、`loss.py`、`model.py`、`preflight.py`、`train.py`、`eval_and_demo.py`）。
    * 請勿於 `.ipynb` 中以 monkey-patch 覆寫核心函式或預設訓練超參數。
 2. **請勿更動模型架構、特徵前處理與訓練超參數**：
-   * 包含 Otsu 銅色化／純原始 RGB 前處理設定、`MorphFeatureFusionAdapter`（灰階膨脹／侵蝕 5ch 殘差融合層）、完整 6 類微調之 **9→6 部分 Warm-start**、統一 10 類回放微調之 **9→10 無損 Warm-start**（`0..8` 與背景槽 `10←9` 無損承接、新增 `9:MH` 維持預設初始化）、**1:1 經驗回放抽樣**、**Partial-Label 部分標註遮罩損失**（`pku` 遮 `{5..8}`、`dspcbsd` 遮 `{9}`）、雙考場評測（PKU 6 類＋DsPCBSD+ 9 類防遺忘）、類別定義、LoRA 設定、輸入解析度、學習率、Epoch 數、有效批次大小鎖定（`effective_batch_size=16`）、Early Stopping 與隨機種子（`seed=42`）。
+   * 包含 Otsu 銅色化／銅色化＋保留焊盤色／純原始 RGB 前處理設定、實驗 5 之訓練期強色彩域隨機化設定、`MorphFeatureFusionAdapter`（灰階膨脹／侵蝕 5ch 殘差融合層）、完整 6 類微調之 **9→6 部分 Warm-start**、統一 10 類回放微調之 **9→10 無損 Warm-start**（`0..8` 與背景槽 `10←9` 無損承接、新增 `9:MH` 維持預設初始化）、**1:1 經驗回放抽樣**、**Partial-Label 部分標註遮罩損失**（`pku` 遮 `{5..8}`、`dspcbsd` 遮 `{9}`）、雙考場評測（PKU 6 類＋DsPCBSD+ 9 類防遺忘）、類別定義、LoRA 設定、輸入解析度、學習率、Epoch 數、有效批次大小鎖定（`effective_batch_size=16`）、Early Stopping 與隨機種子（`seed=42`）。
 3. **請勿更動資料集切分與切片邏輯**：
-   * 嚴格維持 **6 / 2 / 2 未見母板 Group Split**（`train = 01,04,05,06,09,10`、`val = 08,11`、`test = 07,12`，`train_boards ∩ val_boards ∩ test_boards = ∅`），嚴禁混入 `rotation/` 或 `PCB_USED/`，亦勿更改切片尺寸（`tile_size=640`）、重疊率（`overlap=0.25`）與合併策略（`ios_nms`）。
-   * 6 類微調組（RGB、一般銅色化、保留焊盤色）固定使用 693 張完整 6 類資料（含 `missing_hole`）；10 類回放組使用專屬 manifest 與雙考場評測。
+   * 嚴格維持 **6 / 2 / 2 未見母板 Group Split**（`train = 01,04,05,06,09,10`、`val = 08,11`、`test = 07,12`，`train_boards ∩ val_boards ∩ test_boards = ∅`），嚴禁混入 `rotation/` 或 `PCB_USED/`，亦勿更改切片尺寸（`tile_size=640`）、重疊率（`overlap=0.25`）與合併策略（`ios_nms`；僅 `PCB_10cls_merge_ablation_copper.ipynb` 依實驗設計對照 `wbf`）。
+   * 完整 6 類微調組（實驗 2 & 3 與保留焊盤色版）固定使用 693 張完整 6 類資料（含 `missing_hole`）；實驗 1（Zero-shot 純推論）固定維持外部 5 類口徑（結果已保存在 `outputs/exp1_zeroshot/`）；10 類回放組使用專屬 manifest 與雙考場評測。
 4. **絕對禁止繞過急煞（Fail-Fast）與對照規則**：
    * **嚴禁註解、刪除或略過步驟 3 的 `preflight` 檢查**（`core/preflight.py` 的 `run_preflight_checks()`；類別數與資料規格由各模型／實驗自行傳入，`core/preflight.py` 維持完全模型無關）與權重 SHA-256 檢查。
    * **嚴禁無 GPU 時改跑 CPU**（若偵測不到 GPU，只能協助切換 GPU 執行階段或修復 CUDA 環境設定）。
    * **嚴禁缺起始權重檔時改成隨機初始化重訓或替換其他權重**（只能協助確認檔案位置並補齊）。
-   * **嚴禁跳過 `full_val` F1 Sweep 或以寫死門檻取代最佳門檻**。
+   * **嚴禁跳過 `full_val` F1 Sweep 或以寫死門檻取代最佳門檻**；**實驗 1（純推論驗證）嚴禁執行任何訓練或微調**。
 
 ---
 
